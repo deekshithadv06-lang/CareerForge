@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Interview Preparation | CareerForge</title>
+    <link rel="stylesheet" href="../css/style.css">
+    <link rel="stylesheet" href="../css/interview.css">
+</head>
+<body>
+
+    <header class="interview-navbar">
+        <a href="../dashboard.html" class="interview-logo">
+            <span class="logo-mark">C</span>
+            <span>CareerForge</span>
+        </a>
+
+        <nav class="interview-nav">
+            <a href="../dashboard.html">Dashboard</a>
+            <a href="jobs.html">Find Jobs</a>
+            <a href="interview.html" class="active">Interview Prep</a>
+            <a href="mock-interview.html">Mock Interview</a>
+            <a href="profile.html">Profile</a>
+        </nav>
+
+        <button type="button" id="interviewLogoutBtn"
+                class="interview-logout">Logout</button>
+    </header>
+
+    <main class="interview-main">
+        <section class="interview-heading">
+            <span class="section-label">INTERVIEW PREPARATION</span>
+            <h1>Prepare for the <span>Interview.</span></h1>
+            <p>Practise interview questions based on your company,
+               job role, skills and job description.</p>
+        </section>
+
+        <section class="interview-form-card">
+            <div class="form-card-heading">
+                <div>
+                    <h2>Create Your Preparation Plan</h2>
+                    <p>Enter the job details to prepare for your interview.</p>
+                </div>
+                <div class="ai-badge">CF</div>
+            </div>
+
+            <form id="interviewPrepForm">
+                <div class="interview-form-grid">
+                    <div class="interview-field">
+                        <label for="companyName">Company</label>
+                        <select id="companyName" required>
+                            <option value="">Select Company</option>
+                            <option value="Google">Google</option>
+                            <option value="Amazon">Amazon</option>
+                            <option value="HP">HP</option>
+                            <option value="Morgan">Morgan</option>
+                            <option value="EY">EY</option>
+                            <option value="Other">Other</option>
+                        </select>
+                    </div>
+
+                    <div class="interview-field">
+                        <label for="jobRole">Job Role</label>
+                        <input type="text" id="jobRole"
+                               placeholder="e.g. Data Analyst" required>
+                    </div>
+
+                    <div class="interview-field full-width">
+                        <label for="candidateSkills">Your Skills</label>
+                        <input type="text" id="candidateSkills"
+                               placeholder="e.g. Python, SQL, Excel" required>
+                        <small>Separate multiple skills with commas.</small>
+                    </div>
+
+                    <div class="interview-field full-width">
+                        <label for="jobDescription">Job Description</label>
+                        <textarea id="jobDescription" rows="6"
+                            placeholder="Paste the job description here..."
+                            required></textarea>
+                    </div>
+                </div>
+
+                <div class="question-type-section">
+                    <h3>Preparation Areas</h3>
+                    <p>Select the categories you want to practise.</p>
+
+                    <div class="question-type-grid">
+                        <label class="question-option">
+                            <input type="checkbox" name="prepType"
+                                   value="technical" checked>
+                            <span class="question-option-content">
+                                <strong>Technical</strong>
+                                <small>Role and skill-based questions</small>
+                            </span>
+                        </label>
+
+                        <label class="question-option">
+                            <input type="checkbox" name="prepType"
+                                   value="aptitude" checked>
+                            <span class="question-option-content">
+                                <strong>Aptitude</strong>
+                                <small>Maths and logical questions</small>
+                            </span>
+                        </label>
+
+                        <label class="question-option">
+                            <input type="checkbox" name="prepType"
+                                   value="hr" checked>
+                            <span class="question-option-content">
+                                <strong>HR</strong>
+                                <small>Behavioural questions</small>
+                            </span>
+                        </label>
+
+                        <label class="question-option">
+                            <input type="checkbox" name="prepType"
+                                   value="company" checked>
+                            <span class="question-option-content">
+                                <strong>Company Specific</strong>
+                                <small>Company-related questions</small>
+                            </span>
+                        </label>
+                    </div>
+                </div>
+
+                <div class="interview-actions">
+                    <button type="submit" id="generatePrepBtn"
+                            class="generate-prep-btn">
+                        Generate Interview Preparation
+                    </button>
+
+                    <button type="button" id="refreshQuestionsBtn"
+                            class="generate-prep-btn">
+                        ↻ Refresh for New Questions
+                    </button>
+                </div>
+            </form>
+        </section>
+
+        <div id="interviewStatus" class="interview-status"
+             aria-live="polite"></div>
+
+        <section id="preparationResult" class="preparation-result">
+            <div class="result-placeholder">
+                <h2>Your Preparation Plan Will Appear Here</h2>
+                <p>Enter your job details and generate questions to begin.</p>
+            </div>
+        </section>
+
+        <section class="prep-features">
+            <div class="prep-feature-card">
+                <div class="prep-feature-number">01</div>
+                <h3>Company-Specific</h3>
+                <p>Practise questions related to your selected company.</p>
+            </div>
+            <div class="prep-feature-card">
+                <div class="prep-feature-number">02</div>
+                <h3>Skill-Based</h3>
+                <p>Review questions related to your skills and job role.</p>
+            </div>
+            <div class="prep-feature-card">
+                <div class="prep-feature-number">03</div>
+                <h3>Answers Included</h3>
+                <p>Learn from short answers and calculation steps.</p>
+            </div>
+            <div class="prep-feature-card">
+                <div class="prep-feature-number">04</div>
+                <h3>Multiple Rounds</h3>
+                <p>Practise technical, aptitude and HR questions.</p>
+            </div>
+        </section>
+    </main>
+
+    <footer class="interview-footer">
+        <p>© 2026 CareerForge. Find Opportunities. Prepare with Confidence.</p>
+    </footer>
+
+    <script type="module" src="../js/interview.js"></script>
+</body>
+</html>

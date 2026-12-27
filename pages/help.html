@@ -1,0 +1,257 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Support & Feedback | CareerForge</title>
+
+    <link rel="stylesheet" href="../css/help.css">
+</head>
+
+<body>
+
+<header class="header">
+    <a href="../dashboard.html" class="brand">CareerForge</a>
+
+    <nav>
+        <a href="../dashboard.html">Dashboard</a>
+        <a href="profile.html">Profile</a>
+    </nav>
+</header>
+
+<main class="container">
+
+    <a href="../dashboard.html" class="back-link">
+        ← Back to Dashboard
+    </a>
+
+    <!-- PAGE INTRO -->
+    <section class="intro">
+        <span class="eyebrow">WE VALUE YOUR EXPERIENCE</span>
+        <h1>Support & Feedback</h1>
+        <p>
+            Share your experience, rate our website and find help
+            whenever you need it.
+        </p>
+    </section>
+
+
+    <!-- RATING AND FEEDBACK -->
+    <section class="feedback-card">
+
+        <div class="section-heading">
+            <span class="section-icon">⭐</span>
+            <div>
+                <h2>Rate Our Website</h2>
+                <p>How would you rate your experience with CareerForge?</p>
+            </div>
+        </div>
+
+        <form id="reviewForm">
+
+            <!-- STAR RATING -->
+            <label>Your Rating</label>
+
+            <div class="stars" id="starPicker"
+                 role="group" aria-label="Choose a rating">
+
+                <button type="button" class="star"
+                        data-rating="1" aria-label="1 star"
+                        aria-pressed="false">★</button>
+
+                <button type="button" class="star"
+                        data-rating="2" aria-label="2 stars"
+                        aria-pressed="false">★</button>
+
+                <button type="button" class="star"
+                        data-rating="3" aria-label="3 stars"
+                        aria-pressed="false">★</button>
+
+                <button type="button" class="star"
+                        data-rating="4" aria-label="4 stars"
+                        aria-pressed="false">★</button>
+
+                <button type="button" class="star"
+                        data-rating="5" aria-label="5 stars"
+                        aria-pressed="false">★</button>
+
+            </div>
+
+            <p id="ratingText" class="muted">
+                Select 1 to 5 stars
+            </p>
+
+
+            <!-- FEEDBACK CATEGORY -->
+            <label for="category">
+                What would you like to review?
+            </label>
+
+            <select id="category" required>
+                <option value="">Select a category</option>
+                <option value="Job Listings">Job Listings</option>
+                <option value="Interview Preparation">Interview Preparation</option>
+                <option value="Mock Interview">Mock Interview</option>
+                <option value="Website Experience">Website Experience</option>
+                <option value="Overall Experience">Overall Experience</option>
+            </select>
+
+
+            <!-- FEEDBACK MESSAGE -->
+            <label for="comment">
+                Share Your Feedback
+            </label>
+
+            <textarea
+                id="comment"
+                rows="5"
+                maxlength="1000"
+                placeholder="Tell us what you liked or what we can improve..."
+                required
+            ></textarea>
+
+            <p class="character-note">
+                Maximum 1000 characters.
+            </p>
+
+
+            <!-- SUBMIT -->
+            <button type="submit"
+                    id="submitReview"
+                    class="submit-btn"
+                    disabled>
+                Submit Feedback
+            </button>
+
+            <p id="formMessage" class="form-message"
+               role="status" aria-live="polite"></p>
+
+        </form>
+
+    </section>
+
+
+    <!-- RECENT REVIEWS -->
+    <section class="recent-section">
+
+        <div class="section-heading">
+            <span class="section-icon">💬</span>
+            <div>
+                <h2>Recent Reviews</h2>
+                <p>See what other CareerForge users are saying.</p>
+            </div>
+        </div>
+
+        <div id="reviewsList">
+            <p class="muted">Loading reviews...</p>
+        </div>
+
+    </section>
+
+
+    <!-- HELP AND SUPPORT -->
+    <section class="support-card">
+
+        <div class="section-heading">
+            <span class="section-icon">❓</span>
+            <div>
+                <h2>Help & Support</h2>
+                <p>Find answers to common questions about CareerForge.</p>
+            </div>
+        </div>
+
+
+        <div class="faq-list">
+
+            <details>
+                <summary>What is CareerForge?</summary>
+                <p>
+                    CareerForge is a career support platform that helps
+                    users explore job opportunities and prepare for
+                    company-specific interviews.
+                </p>
+            </details>
+
+            <details>
+                <summary>How can I search for jobs?</summary>
+                <p>
+                    Open the Find Jobs section from your dashboard
+                    to explore available job opportunities.
+                </p>
+            </details>
+
+            <details>
+                <summary>How can I prepare for interviews?</summary>
+                <p>
+                    Visit the Interview Preparation section to practise
+                    questions and improve your interview skills.
+                </p>
+            </details>
+
+            <details>
+                <summary>What is a mock interview?</summary>
+                <p>
+                    A mock interview is a practice interview that helps
+                    you prepare for real interview situations.
+                </p>
+            </details>
+
+            <details>
+                <summary>How can I save a job?</summary>
+                <p>
+                    Open the Find Jobs section and use the Save Job
+                    option on a job listing to add it to your saved jobs.
+                </p>
+            </details>
+
+            <details>
+                <summary>How can I update my profile?</summary>
+                <p>
+                    Open the Profile section from your dashboard to
+                    view or update your profile details.
+                </p>
+            </details>
+
+        </div>
+
+    </section>
+
+
+    <!-- CONTACT SUPPORT -->
+    <section class="contact-card">
+
+        <div class="contact-icon">📩</div>
+
+        <h2>Still Need Help?</h2>
+
+        <p>
+            If you have any questions or face an issue,
+            contact the CareerForge support team.
+        </p>
+
+        <a href="mailto:careerforge.support@gmail.com"
+           class="contact-btn">
+            Contact Support
+        </a>
+
+        <p class="note">
+            Replace this sample email with your actual project
+            support email before submitting.
+        </p>
+
+    </section>
+
+</main>
+
+
+<footer>
+    © 2026 CareerForge. Find Opportunities. Prepare with Confidence.
+</footer>
+
+
+<script type="module" src="../js/review.js"></script>
+
+</body>
+</html>

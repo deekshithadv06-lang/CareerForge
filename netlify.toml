@@ -1,0 +1,10 @@
+
+[build]
+  publish = "."
+  functions = "netlify/functions"
+
+[dev]
+  framework = "#static"
+  targetPort = 3999
+  port = 8891
+  functionsPort = 9998

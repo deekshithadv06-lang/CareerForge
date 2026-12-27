@@ -1,0 +1,384 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Practise company-specific mock interviews with CareerForge.">
+    <title>Mock Interview | CareerForge</title>
+
+    <!-- Shared website styling -->
+    <link rel="stylesheet" href="../css/style.css">
+
+    <!-- Mock interview page styling -->
+    <link rel="stylesheet" href="../css/mock-interview.css">
+</head>
+<body>
+
+    <header class="mock-navbar">
+        <a href="../index.html" class="mock-logo">
+            <span class="logo-mark">C</span>
+            <span>CareerForge</span>
+        </a>
+
+        
+
+        <nav class="mock-nav" aria-label="Main navigation">
+            <a href="../index.html">Home</a>
+            <a href="../index.html">Find Jobs</a>
+            <a href="mock-interview.html" class="active">Mock Interview</a>
+        </nav>
+
+        <button type="button" id="mockLogoutBtn" class="mock-logout">
+            Back to Home
+        </button>
+    </header>
+
+    <main class="mock-main">
+
+        <section class="mock-heading">
+            <span class="section-label">PRACTISE. IMPROVE. SUCCEED.</span>
+            <h1>Mock <span>Interview</span></h1>
+            <p>
+                Prepare for your next opportunity with company-specific
+                questions, practice feedback and performance results.
+            </p>
+        </section>
+
+        <!-- INTERVIEW SETUP -->
+        <section id="mockSetupSection" class="mock-setup-card">
+
+            <div class="mock-setup-heading">
+                <div>
+                    <h2>Set Up Your Interview</h2>
+                    <p>Tell us about the role you want to prepare for.</p>
+                </div>
+                <span class="mock-badge">PRACTICE MODE</span>
+            </div>
+
+            <form id="mockSetupForm">
+
+                <div class="mock-form-grid">
+
+                    <div class="mock-field">
+                        <label for="mockCompany">Company Name</label>
+                        <input
+                            type="text"
+                            id="mockCompany"
+                            placeholder="e.g. Google, Infosys, TCS"
+                            required
+                        >
+                    </div>
+
+                    <div class="mock-field">
+                        <label for="mockRole">Job Role</label>
+                        <input
+                            type="text"
+                            id="mockRole"
+                            placeholder="e.g. Data Analyst, Software Developer"
+                            required
+                        >
+                    </div>
+
+                    <div class="mock-field full-width">
+                        <label for="mockSkills">Your Skills</label>
+                        <input
+                            type="text"
+                            id="mockSkills"
+                            placeholder="e.g. Python, SQL, HTML, Communication"
+                            required
+                        >
+                        <small>Separate your skills with commas.</small>
+                    </div>
+
+                </div>
+
+                <div class="mock-round-section">
+                    <h3>Select Interview Round</h3>
+                    <p>Choose the type of interview you want to practise.</p>
+
+                    <div class="mock-round-grid">
+
+                        <label class="round-option">
+                            <input
+                                type="radio"
+                                name="mockRound"
+                                value="technical"
+                                checked
+                            >
+                            <span>
+                                <strong>Technical Round</strong>
+                                <small>Technical concepts and job-related skills</small>
+                            </span>
+                        </label>
+
+                        <label class="round-option">
+                            <input
+                                type="radio"
+                                name="mockRound"
+                                value="aptitude"
+                            >
+                            <span>
+                                <strong>Aptitude Round</strong>
+                                <small>Numerical ability and logical reasoning</small>
+                            </span>
+                        </label>
+
+                        <label class="round-option">
+                            <input
+                                type="radio"
+                                name="mockRound"
+                                value="hr"
+                            >
+                            <span>
+                                <strong>HR Round</strong>
+                                <small>Personal, behavioural and career questions</small>
+                            </span>
+                        </label>
+
+                        <label class="round-option">
+                            <input
+                                type="radio"
+                                name="mockRound"
+                                value="mixed"
+                            >
+                            <span>
+                                <strong>Mixed Round</strong>
+                                <small>A combination of all interview types</small>
+                            </span>
+                        </label>
+
+                    </div>
+                </div>
+
+                <div class="question-count-section">
+                    <label for="questionCount">Number of Questions</label>
+                    <select id="questionCount">
+                        <option value="10">10 Questions</option>
+                        <option value="15" selected>15 Questions</option>
+                        <option value="20">20 Questions</option>
+                    </select>
+                </div>
+
+                <p id="setupError" class="setup-error" role="alert" hidden></p>
+
+                <button type="submit" id="startMockBtn" class="start-mock-btn">
+                    Start Interview <span aria-hidden="true">→</span>
+                </button>
+
+            </form>
+        </section>
+
+        <!-- INTERVIEW QUESTIONS -->
+        <section
+            id="mockInterviewSection"
+            class="mock-interview-section"
+            hidden
+        >
+
+            <div class="mock-top-bar">
+                <div>
+                    <span class="section-label">YOUR PRACTICE SESSION</span>
+                    <h2 id="mockInterviewTitle">Mock Interview</h2>
+                </div>
+
+                <div class="mock-progress">
+                    <span id="questionProgress">Question 1 of 15</span>
+                    <div
+                        class="progress-track"
+                        role="progressbar"
+                        aria-label="Interview progress"
+                        aria-valuemin="0"
+                        aria-valuemax="100"
+                        aria-valuenow="0"
+                        id="progressTrack"
+                    >
+                        <div id="progressBar" class="progress-bar"></div>
+                    </div>
+                </div>
+            </div>
+
+            <article class="question-card">
+
+                <div class="question-number">
+                    QUESTION <span id="currentQuestionNumber">01</span>
+                </div>
+
+                <h2 id="currentQuestion">Your question will appear here.</h2>
+
+                <div class="answer-area">
+                    <label for="mockAnswer">Your Answer</label>
+
+                    <textarea
+                        id="mockAnswer"
+                        rows="7"
+                        placeholder="Type your answer here. Explain your thinking clearly..."
+                        required
+                    ></textarea>
+
+                    <div class="answer-controls">
+                        <span>Write a clear answer with relevant details.</span>
+                        <button
+                            type="button"
+                            id="submitAnswerBtn"
+                            class="submit-answer-btn"
+                        >
+                            Submit Answer
+                        </button>
+                    </div>
+                </div>
+
+            </article>
+
+            <!-- FEEDBACK -->
+            <section
+                id="answerFeedback"
+                class="answer-feedback"
+                aria-live="polite"
+                hidden
+            >
+                <div class="feedback-heading">
+                    <div>
+                        <span class="section-label">ANSWER REVIEW</span>
+                        <h3>Practice Feedback</h3>
+                    </div>
+                    <strong id="answerScore">0/10</strong>
+                </div>
+
+                <p id="feedbackText"></p>
+
+                <div class="feedback-suggestion">
+                    <strong>Suggestion to improve</strong>
+                    <p id="improvementTip"></p>
+                </div>
+
+                <p class="practice-disclaimer">
+                    This score is generated using simple local rules.
+                    It is practice guidance, not an AI evaluation.
+                </p>
+
+                <button
+                    type="button"
+                    id="nextQuestionBtn"
+                    class="next-question-btn"
+                    hidden
+                >
+                    Next Question →
+                </button>
+            </section>
+
+        </section>
+
+        <!-- FINAL RESULTS -->
+        <section
+            id="mockResultSection"
+            class="mock-result-section"
+            hidden
+        >
+
+            <div class="result-success-icon" aria-hidden="true">✓</div>
+
+            <span class="section-label">SESSION COMPLETED</span>
+            <h2>Your Interview Results</h2>
+            <p id="performanceMessage">
+                Well done! Review your performance below.
+            </p>
+
+            <div class="result-score-card">
+                <span>Overall Practice Score</span>
+                <strong id="overallScore">0%</strong>
+                <small>Based on your locally calculated answer scores</small>
+            </div>
+
+            <div class="result-stats">
+
+                <div class="result-stat">
+                    <span>Total Questions</span>
+                    <strong id="totalQuestions">0</strong>
+                </div>
+
+                <div class="result-stat">
+                    <span>Answered Questions</span>
+                    <strong id="answeredQuestions">0</strong>
+                </div>
+
+                <div class="result-stat">
+                    <span>Average Score</span>
+                    <strong id="averageScore">0/10</strong>
+                </div>
+
+            </div>
+
+            <p class="practice-disclaimer">
+                Your results are saved in this browser when local storage
+                is available. They are not automatically saved to Firebase.
+            </p>
+
+            <div class="result-actions">
+                <button
+                    type="button"
+                    id="newAttemptBtn"
+                    class="new-attempt-btn"
+                >
+                    Start New Attempt
+                </button>
+
+                <a href="../index.html" class="dashboard-result-btn">
+                    Back to Home
+                </a>
+            </div>
+
+        </section>
+
+        <!-- FEATURE INFORMATION -->
+        <section class="unique-mock-feature">
+            <div class="unique-feature-heading">
+                <span class="section-label">WHY CAREERFORGE?</span>
+                <h2>Prepare With a Clear Plan</h2>
+                <p>Practise important interview skills in one place.</p>
+            </div>
+
+            <div class="unique-feature-grid">
+
+                <article class="unique-feature-card">
+                    <span>01</span>
+                    <h3>Company-Focused Practice</h3>
+                    <p>
+                        Enter your preferred company and role to personalise
+                        the session and include company-related questions.
+                    </p>
+                </article>
+
+                <article class="unique-feature-card">
+                    <span>02</span>
+                    <h3>Different Interview Rounds</h3>
+                    <p>
+                        Practise technical, aptitude, HR or mixed questions
+                        according to your preparation needs.
+                    </p>
+                </article>
+
+                <article class="unique-feature-card">
+                    <span>03</span>
+                    <h3>Review Your Performance</h3>
+                    <p>
+                        Receive basic practice feedback and review your
+                        scores when the session is complete.
+                    </p>
+                </article>
+
+            </div>
+        </section>
+
+    </main>
+
+    <footer class="mock-footer">
+        <p>© 2026 CareerForge. Find Opportunities. Prepare with Confidence.</p>
+    </footer>
+
+    <!-- Keep the robot assistant if this file exists in your project -->
+    <script src="../js/mock-interview.js"></script>
+    <script src="../js/floating-assistant.js"></script>
+
+</body>
+</html>

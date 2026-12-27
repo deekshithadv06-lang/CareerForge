@@ -1,0 +1,302 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Dashboard | CareerForge</title>
+
+    <link rel="stylesheet" href="css/dashboard.css">
+</head>
+
+<body>
+
+    <!-- HEADER -->
+    <header class="dashboard-header">
+
+        <a href="dashboard.html" class="brand">
+            <span class="brand-icon">C</span>
+            CareerForge
+        </a>
+
+        <div class="header-right">
+
+            <a href="pages/profile.html"
+               class="profile-icon"
+               title="My Profile"
+               aria-label="My Profile">
+                👤
+            </a>
+
+            <button id="logoutButton" type="button">
+                Logout
+            </button>
+
+        </div>
+
+    </header>
+
+
+    <!-- MAIN DASHBOARD -->
+    <main class="dashboard-main">
+
+        <!-- WELCOME SECTION -->
+        <section class="welcome-section">
+
+            <div class="welcome-content">
+
+                <p class="eyebrow">STUDENT DASHBOARD</p>
+
+                <h1 id="welcomeHeading">
+                    Welcome back, Student
+                </h1>
+
+                <p class="welcome-description">
+                    Find opportunities, prepare for interviews
+                    and take the next step in your career.
+                </p>
+
+            </div>
+
+            <a href="pages/jobs.html" class="find-jobs-button">
+                Find Jobs
+            </a>
+
+        </section>
+
+
+        <!-- SUMMARY CARDS -->
+        <section class="summary-grid">
+
+            <!-- JOBS AVAILABLE -->
+            <div class="summary-card">
+
+                <div class="summary-icon">⌕</div>
+
+                <div class="summary-info">
+                    <p>Jobs Available</p>
+                    <h3 id="jobsAvailableCount">Loading...</h3>
+                </div>
+
+            </div>
+
+
+            <!-- SAVED JOBS COUNT -->
+            <div class="summary-card">
+
+                <div class="summary-icon">✓</div>
+
+                <div class="summary-info">
+                    <p>Saved Jobs</p>
+                    <h3 id="applicationsCount">0</h3>
+                </div>
+
+            </div>
+
+
+            <!-- MOCK INTERVIEWS -->
+            <div class="summary-card">
+
+                <div class="summary-icon">◎</div>
+
+                <div class="summary-info">
+                    <p>Mock Interviews</p>
+                    <h3 id="mockInterviewsCount">--</h3>
+                </div>
+
+            </div>
+
+
+            <!-- READINESS -->
+            <div class="summary-card">
+
+                <div class="summary-icon">★</div>
+
+                <div class="summary-info">
+                    <p>Readiness</p>
+                    <h3 id="readinessCount">--</h3>
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- CAREER TOOLS HEADING -->
+        <section class="career-tools-heading">
+
+            <div>
+                <p class="eyebrow">YOUR CAREER TOOLS</p>
+                <h2>Explore CareerForge</h2>
+            </div>
+
+            <p class="tools-description">
+                Everything you need for your job search and preparation.
+            </p>
+
+        </section>
+
+
+        <!-- FEATURE CARDS -->
+        <section class="dashboard-grid">
+
+            <!-- 01 FIND JOBS -->
+            <a href="pages/jobs.html" class="dashboard-card">
+
+                <div class="card-icon">⌕</div>
+
+                <div class="card-content">
+
+                    <span class="card-number">01</span>
+
+                    <h3>Find Jobs</h3>
+
+                    <p>
+                        Search for real job vacancies based on your skills
+                        and interests.
+                    </p>
+
+                    <span class="card-link">
+                        Explore Jobs →
+                    </span>
+
+                </div>
+
+            </a>
+
+
+            <!-- 02 INTERVIEW PREPARATION -->
+            <a href="pages/interview.html" class="dashboard-card">
+
+                <div class="card-icon">✦</div>
+
+                <div class="card-content">
+
+                    <span class="card-number">02</span>
+
+                    <h3>Interview Preparation</h3>
+
+                    <p>
+                        Prepare according to the company, job role,
+                        skills and description.
+                    </p>
+
+                    <span class="card-link">
+                        Start Preparation →
+                    </span>
+
+                </div>
+
+            </a>
+
+
+            <!-- 03 MOCK INTERVIEW -->
+            <a href="pages/mock-interview.html" class="dashboard-card">
+
+                <div class="card-icon">◉</div>
+
+                <div class="card-content">
+
+                    <span class="card-number">03</span>
+
+                    <h3>Mock Interview</h3>
+
+                    <p>
+                        Practise interview questions and analyse
+                        your performance.
+                    </p>
+
+                    <span class="card-link">
+                        Practice Now →
+                    </span>
+
+                </div>
+
+            </a>
+
+
+            <!-- 04 SAVED JOBS -->
+            <a href="pages/jobs.html#savedJobs" class="dashboard-card">
+
+                <div class="card-icon">▣</div>
+
+                <div class="card-content">
+
+                    <span class="card-number">04</span>
+
+                    <h3>Saved Jobs</h3>
+
+                    <p>
+                        View and manage your saved job listings.
+                    </p>
+
+                    <span class="card-link">
+                        View Saved Jobs →
+                    </span>
+
+                </div>
+
+            </a>
+
+
+            <!-- 05 SUPPORT AND FEEDBACK -->
+            <a href="pages/help.html" class="dashboard-card">
+
+                <div class="card-icon">★</div>
+
+                <div class="card-content">
+
+                    <span class="card-number">05</span>
+
+                    <h3>Support &amp; Feedback</h3>
+
+                    <p>
+                        Rate us, share your feedback and get help.
+                    </p>
+
+                    <span class="card-link">
+                        Give Feedback →
+                    </span>
+
+                </div>
+
+            </a>
+
+
+            <!-- 06 MY APPLICATIONS -->
+            <a href="pages/applications.html" class="dashboard-card">
+
+                <div class="card-icon">▣</div>
+
+                <div class="card-content">
+
+                    <span class="card-number">06</span>
+
+                    <h3>My Applications</h3>
+
+                    <p>
+                        View and manage your saved job records.
+                    </p>
+
+                    <span class="card-link">
+                        Track Applications →
+                    </span>
+
+                </div>
+
+            </a>
+
+        </section>
+
+    </main>
+
+
+    <!-- DASHBOARD JAVASCRIPT -->
+    <script type="module" src="js/dashboard.js"></script>
+
+    <!-- CAREER ASSISTANT -->
+    <script src="js/career-assistant-widget.js"></script>
+
+</body>
+</html>

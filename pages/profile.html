@@ -1,0 +1,493 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>My Profile | CareerForge</title>
+
+    <link rel="stylesheet" href="../css/style.css">
+    <link rel="stylesheet" href="../css/profile.css">
+</head>
+
+<body>
+
+    <!-- ================= NAVBAR ================= -->
+
+    <header class="navbar">
+
+        <div class="nav-container">
+
+            <a href="../dashboard.html" class="brand">
+                <span class="brand-mark">B</span>
+                <span class="brand-name">CareerForge</span>
+            </a>
+
+            <nav class="nav-links">
+
+                <a href="../dashboard.html">Dashboard</a>
+
+                <a href="jobs.html">Jobs</a>
+
+                <a href="interview.html">Interview Prep</a>
+
+                <a href="mock-interview.html">Mock Interview</a>
+
+                <a href="applications.html">Applications</a>
+
+                <a href="profile.html" class="active">Profile</a>
+
+            </nav>
+
+            <div class="nav-actions">
+
+                <div class="profile-mini">
+                    <span class="profile-avatar" id="navProfileAvatar">U</span>
+                    <span id="navUserName">User</span>
+                </div>
+
+                <button
+                    type="button"
+                    id="logoutBtn"
+                    class="btn btn-outline"
+                >
+                    Logout
+                </button>
+
+            </div>
+
+        </div>
+
+    </header>
+
+
+    <!-- ================= MAIN CONTENT ================= -->
+
+    <main class="profile-main">
+
+        <!-- PAGE HEADING -->
+
+        <section class="profile-heading">
+
+            <span class="section-label">MY PROFILE</span>
+
+            <h1>
+                Build Your <span>Professional Profile.</span>
+            </h1>
+
+            <p>
+                Keep your academic details, skills and career information
+                updated to get more relevant opportunities and preparation.
+            </p>
+
+        </section>
+
+
+        <!-- ================= PROFILE LAYOUT ================= -->
+
+        <section class="profile-layout">
+
+            <!-- LEFT PROFILE SIDEBAR -->
+
+            <aside class="profile-sidebar">
+
+                <div class="profile-avatar-large" id="profileAvatar">
+                    U
+                </div>
+
+                <h2 id="profileDisplayName">Student</h2>
+
+                <p id="profileDisplayEmail">student@example.com</p>
+
+                <span
+                    class="profile-course-badge"
+                    id="profileCourseBadge"
+                >
+                    Student
+                </span>
+
+                <div class="profile-sidebar-line"></div>
+
+                <div class="profile-sidebar-info">
+
+                    <div>
+                        <span>Course</span>
+                        <strong id="sideCourse">Not added</strong>
+                    </div>
+
+                    <div>
+                        <span>Academic Year</span>
+                        <strong id="sideYear">Not added</strong>
+                    </div>
+
+                </div>
+
+            </aside>
+
+
+            <!-- RIGHT PROFILE CONTENT -->
+
+            <div class="profile-content">
+
+                <!-- PERSONAL INFORMATION -->
+
+                <section class="profile-card">
+
+                    <div class="profile-card-heading">
+
+                        <div>
+                            <span class="section-label">
+                                PERSONAL INFORMATION
+                            </span>
+
+                            <h2>Basic Details</h2>
+
+                            <p>
+                                Add information that helps personalize
+                                your CareerForge experience.
+                            </p>
+                        </div>
+
+                    </div>
+
+
+                    <form id="profileForm">
+
+                        <div class="profile-form-grid">
+
+                            <!-- FULL NAME -->
+
+                            <div class="profile-field">
+
+                                <label for="profileName">
+                                    Full Name
+                                </label>
+
+                                <input
+                                    type="text"
+                                    id="profileName"
+                                    placeholder="Enter your full name"
+                                    autocomplete="name"
+                                    required
+                                >
+
+                            </div>
+
+
+                            <!-- EMAIL -->
+
+                            <div class="profile-field">
+
+                                <label for="profileEmail">
+                                    Email Address
+                                </label>
+
+                                <input
+                                    type="email"
+                                    id="profileEmail"
+                                    placeholder="Your email address"
+                                    readonly
+                                >
+
+                            </div>
+
+
+                            <!-- COURSE -->
+
+                            <div class="profile-field">
+
+                                <label for="profileCourse">
+                                    Course
+                                </label>
+
+                                <select id="profileCourse">
+
+                                    <option value="">Select Course</option>
+
+                                    <option value="BCA">BCA</option>
+
+                                    <option value="BSc">BSc</option>
+
+                                    <option value="BCom">BCom</option>
+
+                                    <option value="BBA">BBA</option>
+
+                                    <option value="BE / BTech">BE / BTech</option>
+
+                                    <option value="BA">BA</option>
+
+                                    <option value="MBA / MSc / MCA">
+                                        MBA / MSc / MCA
+                                    </option>
+
+                                    <option value="Other">Other</option>
+
+                                </select>
+
+                            </div>
+
+
+                            <!-- ACADEMIC YEAR -->
+
+                            <div class="profile-field">
+
+                                <label for="profileYear">
+                                    Academic Year
+                                </label>
+
+                                <select id="profileYear">
+
+                                    <option value="">Select Year</option>
+
+                                    <option value="1st Year">1st Year</option>
+
+                                    <option value="2nd Year">2nd Year</option>
+
+                                    <option value="3rd Year">3rd Year</option>
+
+                                    <option value="Final Year">Final Year</option>
+
+                                </select>
+
+                            </div>
+
+
+                            <!-- JOB LOCATION -->
+
+                            <div class="profile-field">
+
+                                <label for="profileLocation">
+                                    Preferred Job Location
+                                </label>
+
+                                <input
+                                    type="text"
+                                    id="profileLocation"
+                                    placeholder="Example: Bengaluru"
+                                >
+
+                            </div>
+
+
+                            <!-- TARGET ROLE -->
+
+                            <div class="profile-field">
+
+                                <label for="profileRole">
+                                    Target Job Role
+                                </label>
+
+                                <input
+                                    type="text"
+                                    id="profileRole"
+                                    placeholder="Example: Data Analyst"
+                                >
+
+                            </div>
+
+                        </div>
+
+
+                        <div
+                            id="profileMessage"
+                            class="profile-message"
+                            aria-live="polite"
+                        ></div>
+
+
+                        <button
+                            type="submit"
+                            class="primary-btn"
+                        >
+                            Save Profile
+                        </button>
+
+                    </form>
+
+                </section>
+
+
+                <!-- SKILLS -->
+
+                <section class="profile-card">
+
+                    <div class="profile-card-heading">
+
+                        <span class="section-label">SKILLS</span>
+
+                        <h2>Your Skills</h2>
+
+                        <p>
+                            Add skills that can be used for job matching
+                            and interview preparation.
+                        </p>
+
+                    </div>
+
+
+                    <div class="skills-input-area">
+
+                        <input
+                            type="text"
+                            id="skillInput"
+                            placeholder="Enter a skill, e.g. Python"
+                        >
+
+                        <button
+                            type="button"
+                            id="addSkillBtn"
+                            class="secondary-btn"
+                        >
+                            Add Skill
+                        </button>
+
+                    </div>
+
+
+                    <div
+                        id="skillsContainer"
+                        class="skills-container"
+                    ></div>
+
+
+                    <p class="skills-help">
+                        Add technical, communication, analytical or
+                        other career-related skills.
+                    </p>
+
+                </section>
+
+
+                <!-- CAREER PREFERENCES -->
+
+                <section class="profile-card">
+
+                    <div class="profile-card-heading">
+
+                        <span class="section-label">
+                            CAREER PREFERENCES
+                        </span>
+
+                        <h2>Job Preferences</h2>
+
+                        <p>
+                            These preferences can help CareerForge
+                            personalize your job search.
+                        </p>
+
+                    </div>
+
+
+                    <div class="preference-grid">
+
+                        <div class="profile-field">
+
+                            <label for="preferredJobType">
+                                Preferred Job Type
+                            </label>
+
+                            <select id="preferredJobType">
+
+                                <option value="">Select Job Type</option>
+
+                                <option value="Full-time">Full-time</option>
+
+                                <option value="Part-time">Part-time</option>
+
+                                <option value="Internship">Internship</option>
+
+                                <option value="Contract">Contract</option>
+
+                            </select>
+
+                        </div>
+
+
+                        <div class="profile-field">
+
+                            <label for="preferredWorkMode">
+                                Preferred Work Mode
+                            </label>
+
+                            <select id="preferredWorkMode">
+
+                                <option value="">Select Work Mode</option>
+
+                                <option value="On-site">On-site</option>
+
+                                <option value="Remote">Remote</option>
+
+                                <option value="Hybrid">Hybrid</option>
+
+                            </select>
+
+                        </div>
+
+                    </div>
+
+                </section>
+
+
+                <!-- PROFILE COMPLETION -->
+
+                <section class="profile-card completion-card">
+
+                    <div class="completion-header">
+
+                        <div>
+                            <span class="section-label">
+                                PROFILE COMPLETION
+                            </span>
+
+                            <h2>Complete Your Profile</h2>
+                        </div>
+
+                        <strong id="profileCompletion">0%</strong>
+
+                    </div>
+
+
+                    <div class="completion-track">
+
+                        <div
+                            id="profileCompletionBar"
+                            class="completion-bar"
+                        ></div>
+
+                    </div>
+
+
+                    <p id="profileCompletionText">
+                        Add your details and skills to improve
+                        your profile.
+                    </p>
+
+                </section>
+
+            </div>
+
+        </section>
+
+    </main>
+
+
+    <!-- ================= FOOTER ================= -->
+
+    <footer class="profile-footer">
+
+        <p>
+            © 2026 CareerForge — Find Opportunities. Prepare with Confidence.
+        </p>
+
+    </footer>
+
+
+    <!-- ================= JAVASCRIPT ================= -->
+
+    <script type="module" src="../js/profile.js"></script>
+
+</body>
+
+</html>

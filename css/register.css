@@ -1,0 +1,690 @@
+/* =========================================================
+   CAREERFORGE
+   REGISTER PAGE
+   Professional Soft Gradient Design
+   ========================================================= */
+
+
+/* =========================================================
+   PAGE
+   ========================================================= */
+
+.register-page {
+    min-height: 100vh;
+    margin: 0;
+
+    color: #172033;
+
+    background:
+        radial-gradient(
+            circle at 5% 10%,
+            rgba(66, 133, 244, 0.13),
+            transparent 30%
+        ),
+        radial-gradient(
+            circle at 95% 90%,
+            rgba(125, 92, 246, 0.10),
+            transparent 30%
+        ),
+        linear-gradient(
+            135deg,
+            #f4f7ff 0%,
+            #eef3ff 50%,
+            #f7f4ff 100%
+        );
+
+    font-family:
+        Inter,
+        -apple-system,
+        BlinkMacSystemFont,
+        "Segoe UI",
+        sans-serif;
+}
+
+
+/* =========================================================
+   HEADER
+   ========================================================= */
+
+.register-header {
+    width: 100%;
+
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+
+    padding: 25px 6%;
+
+    position: relative;
+    z-index: 10;
+}
+
+
+/* =========================================================
+   BACK TO HOME - LEFT
+   ========================================================= */
+
+.back-home {
+    display: inline-flex;
+    align-items: center;
+
+    color: #53627a;
+
+    text-decoration: none;
+
+    font-size: 14px;
+    font-weight: 600;
+
+    transition:
+        color 0.2s ease,
+        transform 0.2s ease;
+}
+
+.back-home:hover {
+    color: #2563eb;
+
+    transform: translateX(-3px);
+}
+
+
+/* =========================================================
+   BRAND - RIGHT
+   ========================================================= */
+
+.brand {
+    display: flex;
+    align-items: center;
+
+    gap: 10px;
+
+    color: #172033;
+
+    text-decoration: none;
+
+    font-size: 19px;
+    font-weight: 800;
+
+    letter-spacing: -0.3px;
+}
+
+
+.brand-mark {
+    width: 36px;
+    height: 36px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    border-radius: 11px;
+
+    background:
+        linear-gradient(
+            135deg,
+            #2563eb,
+            #6558e8
+        );
+
+    color: #ffffff;
+
+    font-size: 17px;
+    font-weight: 800;
+
+    box-shadow:
+        0 8px 20px rgba(37, 99, 235, 0.22);
+}
+
+
+/* =========================================================
+   MAIN
+   ========================================================= */
+
+.register-main {
+    min-height: calc(100vh - 135px);
+
+    display: flex;
+    justify-content: center;
+    align-items: flex-start;
+
+    padding: 25px 20px 55px;
+}
+
+
+/* =========================================================
+   REGISTER CARD
+   ========================================================= */
+
+.register-card {
+    width: 100%;
+    max-width: 690px;
+
+    padding: 42px 48px 34px;
+
+    border: 1px solid rgba(255, 255, 255, 0.9);
+
+    border-radius: 24px;
+
+    background:
+        rgba(255, 255, 255, 0.76);
+
+    backdrop-filter: blur(18px);
+    -webkit-backdrop-filter: blur(18px);
+
+    box-shadow:
+        0 25px 70px rgba(53, 72, 120, 0.12),
+        0 5px 18px rgba(53, 72, 120, 0.05);
+}
+
+
+/* =========================================================
+   HEADING
+   ========================================================= */
+
+.register-heading {
+    display: flex;
+    align-items: flex-start;
+
+    gap: 17px;
+
+    margin-bottom: 32px;
+}
+
+
+.heading-icon {
+    width: 48px;
+    height: 48px;
+
+    flex-shrink: 0;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    border-radius: 15px;
+
+    background:
+        linear-gradient(
+            135deg,
+            #e7efff,
+            #eeeaff
+        );
+
+    color: #4169e1;
+
+    font-size: 22px;
+
+    box-shadow:
+        inset 0 0 0 1px rgba(65, 105, 225, 0.08);
+}
+
+
+/* =========================================================
+   EYEBROW
+   ========================================================= */
+
+.eyebrow {
+    display: block;
+
+    margin-bottom: 6px;
+
+    color: #4169e1;
+
+    font-size: 11px;
+    font-weight: 800;
+
+    letter-spacing: 1.7px;
+}
+
+
+/* =========================================================
+   HEADING TEXT
+   ========================================================= */
+
+.register-heading h1 {
+    margin: 0 0 7px;
+
+    color: #172033;
+
+    font-size: 32px;
+    font-weight: 800;
+
+    line-height: 1.15;
+
+    letter-spacing: -1px;
+}
+
+
+.register-heading p {
+    margin: 0;
+
+    color: #68758c;
+
+    font-size: 14px;
+
+    line-height: 1.5;
+}
+
+
+/* =========================================================
+   FORM
+   ========================================================= */
+
+.register-form {
+    width: 100%;
+}
+
+
+/* =========================================================
+   FORM GROUP
+   ========================================================= */
+
+.form-group {
+    margin-bottom: 20px;
+}
+
+
+.form-group label {
+    display: block;
+
+    margin-bottom: 8px;
+
+    color: #253149;
+
+    font-size: 13px;
+    font-weight: 700;
+}
+
+
+/* =========================================================
+   INPUTS + SELECTS
+   ========================================================= */
+
+.form-group input[type="email"],
+.form-group input[type="password"],
+.form-group select {
+    width: 100%;
+
+    height: 52px;
+
+    padding: 0 15px;
+
+    border: 1px solid #d6deed;
+
+    border-radius: 11px;
+
+    outline: none;
+
+    background: rgba(250, 252, 255, 0.94);
+
+    color: #172033;
+
+    font-family: inherit;
+
+    font-size: 14px;
+
+    transition:
+        border-color 0.2s ease,
+        box-shadow 0.2s ease,
+        background 0.2s ease;
+}
+
+
+.form-group input::placeholder {
+    color: #9ba8bc;
+}
+
+
+.form-group input[type="email"]:focus,
+.form-group input[type="password"]:focus,
+.form-group select:focus {
+    border-color: #5b7cfa;
+
+    background: #ffffff;
+
+    box-shadow:
+        0 0 0 4px rgba(91, 124, 250, 0.10);
+}
+
+
+/* =========================================================
+   SELECT
+   ========================================================= */
+
+.form-group select {
+    cursor: pointer;
+}
+
+
+/* =========================================================
+   COURSE + ACADEMIC YEAR
+   ========================================================= */
+
+.form-row {
+    display: grid;
+
+    grid-template-columns: 1fr 1fr;
+
+    gap: 18px;
+}
+
+
+/* =========================================================
+   TERMS
+   ========================================================= */
+
+.terms-row {
+    margin: 2px 0 20px;
+}
+
+
+.terms-label {
+    display: flex;
+
+    align-items: flex-start;
+
+    gap: 10px;
+
+    color: #65728a;
+
+    font-size: 12px;
+
+    line-height: 1.6;
+
+    cursor: pointer;
+}
+
+
+.terms-label input[type="checkbox"] {
+    width: 18px;
+    height: 18px;
+
+    flex-shrink: 0;
+
+    margin: 1px 0 0;
+
+    accent-color: #4169e1;
+
+    cursor: pointer;
+}
+
+
+.terms-label a {
+    color: #3565df;
+
+    font-weight: 700;
+
+    text-decoration: none;
+}
+
+
+.terms-label a:hover {
+    text-decoration: underline;
+}
+
+
+/* =========================================================
+   MESSAGE
+   ========================================================= */
+
+.register-message {
+    display: none;
+
+    padding: 11px 13px;
+
+    margin-bottom: 16px;
+
+    border-radius: 10px;
+
+    font-size: 13px;
+
+    line-height: 1.5;
+}
+
+
+.register-message.show {
+    display: block;
+}
+
+
+.register-message.error {
+    color: #991b1b;
+
+    background: #fff1f2;
+
+    border: 1px solid #fecdd3;
+}
+
+
+.register-message.success {
+    color: #166534;
+
+    background: #f0fdf4;
+
+    border: 1px solid #bbf7d0;
+}
+
+
+.register-message.info {
+    color: #1e40af;
+
+    background: #eff6ff;
+
+    border: 1px solid #bfdbfe;
+}
+
+
+/* =========================================================
+   CREATE ACCOUNT BUTTON
+   ========================================================= */
+
+.register-button {
+    width: 100%;
+    height: 54px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    gap: 13px;
+
+    border: none;
+
+    border-radius: 12px;
+
+    background:
+        linear-gradient(
+            135deg,
+            #2563eb,
+            #5b5ce2
+        );
+
+    color: #ffffff;
+
+    font-family: inherit;
+
+    font-size: 14px;
+    font-weight: 800;
+
+    cursor: pointer;
+
+    box-shadow:
+        0 12px 25px rgba(59, 91, 220, 0.22);
+
+    transition:
+        transform 0.2s ease,
+        box-shadow 0.2s ease;
+}
+
+
+.register-button:hover {
+    transform: translateY(-2px);
+
+    box-shadow:
+        0 16px 30px rgba(59, 91, 220, 0.28);
+}
+
+
+.register-button:active {
+    transform: translateY(0);
+}
+
+
+.register-button:disabled {
+    opacity: 0.65;
+
+    cursor: not-allowed;
+
+    transform: none;
+}
+
+
+.button-arrow {
+    font-size: 18px;
+
+    transition: transform 0.2s ease;
+}
+
+
+.register-button:hover .button-arrow {
+    transform: translateX(4px);
+}
+
+
+/* =========================================================
+   SIGN IN
+   ========================================================= */
+
+.signin-section {
+    margin-top: 23px;
+
+    text-align: center;
+
+    color: #718096;
+
+    font-size: 13px;
+}
+
+
+.signin-section a {
+    margin-left: 5px;
+
+    color: #3565df;
+
+    font-weight: 800;
+
+    text-decoration: none;
+}
+
+
+.signin-section a:hover {
+    text-decoration: underline;
+}
+
+
+/* =========================================================
+   FOOTER
+   ========================================================= */
+
+.register-footer {
+    padding: 0 20px 25px;
+
+    text-align: center;
+
+    color: #8793a7;
+
+    font-size: 11px;
+}
+
+
+/* =========================================================
+   TABLET
+   ========================================================= */
+
+@media (max-width: 700px) {
+
+    .register-header {
+        padding: 22px 25px;
+    }
+
+    .register-main {
+        padding: 15px 18px 40px;
+    }
+
+    .register-card {
+        padding: 34px 28px 30px;
+
+        border-radius: 20px;
+    }
+}
+
+
+/* =========================================================
+   MOBILE
+   ========================================================= */
+
+@media (max-width: 520px) {
+
+    .register-header {
+        padding: 18px;
+    }
+
+    .brand {
+        font-size: 17px;
+    }
+
+    .brand-mark {
+        width: 33px;
+        height: 33px;
+    }
+
+    .back-home {
+        font-size: 12px;
+    }
+
+    .register-main {
+        padding: 10px 12px 35px;
+    }
+
+    .register-card {
+        padding: 28px 20px 25px;
+
+        border-radius: 18px;
+    }
+
+    .register-heading {
+        gap: 13px;
+
+        margin-bottom: 27px;
+    }
+
+    .heading-icon {
+        width: 42px;
+        height: 42px;
+
+        border-radius: 12px;
+    }
+
+    .register-heading h1 {
+        font-size: 27px;
+    }
+
+    .register-heading p {
+        font-size: 13px;
+    }
+
+    .form-row {
+        grid-template-columns: 1fr;
+
+        gap: 0;
+    }
+
+    .form-group input[type="email"],
+    .form-group input[type="password"],
+    .form-group select {
+        height: 50px;
+    }
+
+    .register-button {
+        height: 52px;
+    }
+}

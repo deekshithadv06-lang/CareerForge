@@ -1,0 +1,1021 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>CareerForge | Admin Dashboard</title>
+
+<style>
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  font-family: Arial, sans-serif;
+  background: #f3f6fb;
+  color: #172b4d;
+}
+
+header {
+  background: #172b4d;
+  color: white;
+  padding: 18px 25px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 15px;
+  flex-wrap: wrap;
+}
+
+header h2 { margin: 0; }
+
+button, input, select, textarea { font: inherit; }
+button { cursor: pointer; }
+
+.logout {
+  background: #fff;
+  color: #172b4d;
+  border: 0;
+  border-radius: 7px;
+  padding: 10px 15px;
+  font-weight: bold;
+}
+
+.layout {
+  display: flex;
+  min-height: calc(100vh - 70px);
+}
+
+nav {
+  width: 220px;
+  flex-shrink: 0;
+  background: #fff;
+  padding: 20px 12px;
+  border-right: 1px solid #e0e6ef;
+}
+
+nav button {
+  display: block;
+  width: 100%;
+  text-align: left;
+  background: transparent;
+  border: 0;
+  padding: 13px 12px;
+  margin: 4px 0;
+  border-radius: 8px;
+  color: #344563;
+}
+
+nav button.active,
+nav button:hover {
+  background: #e8f0ff;
+  color: #1759a6;
+}
+
+main {
+  flex: 1;
+  min-width: 0;
+  padding: 25px;
+  overflow: hidden;
+}
+
+.section { display: none; }
+.section.active { display: block; }
+
+h1 {
+  margin: 0 0 8px;
+  font-size: 28px;
+}
+
+.subtitle {
+  color: #66758b;
+  margin: 0 0 22px;
+  line-height: 1.5;
+}
+
+.cards {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(140px, 1fr));
+  gap: 15px;
+  margin: 22px 0;
+}
+
+.card, .panel {
+  background: #fff;
+  border: 1px solid #e0e6ef;
+  border-radius: 12px;
+  padding: 18px;
+  box-shadow: 0 3px 12px #172b4d08;
+}
+
+.card p {
+  margin: 0 0 12px;
+  color: #66758b;
+  font-size: 14px;
+}
+
+.card strong { font-size: 28px; }
+
+.panel { margin: 18px 0; }
+
+.toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin: 18px 0;
+}
+
+input, select, textarea {
+  padding: 11px;
+  border: 1px solid #ccd5e2;
+  border-radius: 7px;
+  background: white;
+  max-width: 100%;
+}
+
+.toolbar input {
+  flex: 1;
+  min-width: 170px;
+}
+
+.primary {
+  background: #2463b5;
+  color: white;
+  border: 0;
+  border-radius: 7px;
+  padding: 11px 16px;
+  font-weight: bold;
+}
+
+.primary:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+  background: white;
+  min-width: 1250px;
+}
+
+th, td {
+  text-align: left;
+  padding: 12px;
+  border-bottom: 1px solid #e7ebf2;
+  font-size: 14px;
+  vertical-align: top;
+  overflow-wrap: anywhere;
+}
+
+th { background: #f7f9fc; }
+
+.table-wrap {
+  overflow: auto;
+  border-radius: 9px;
+}
+
+.status {
+  padding: 15px;
+  background: #eef4ff;
+  border-radius: 8px;
+  margin: 12px 0;
+  overflow-wrap: anywhere;
+}
+
+.job-card {
+  background: white;
+  border: 1px solid #e0e6ef;
+  border-radius: 11px;
+  padding: 17px;
+  margin: 13px 0;
+}
+
+.job-card h3 { margin: 0 0 8px; }
+
+.job-card p {
+  color: #66758b;
+  line-height: 1.5;
+}
+
+.job-card a {
+  color: #1759a6;
+  font-weight: bold;
+}
+
+.review {
+  background: white;
+  border: 1px solid #e0e6ef;
+  border-radius: 10px;
+  padding: 16px;
+  margin: 12px 0;
+}
+
+.stars {
+  color: #e6a019;
+  font-size: 20px;
+}
+
+.small {
+  font-size: 13px;
+  color: #66758b;
+}
+
+@media(max-width: 900px) {
+  .cards { grid-template-columns: repeat(2, minmax(130px, 1fr)); }
+
+  .layout { display: block; }
+
+  nav {
+    width: 100%;
+    display: flex;
+    overflow: auto;
+    border-right: 0;
+    border-bottom: 1px solid #e0e6ef;
+  }
+
+  nav button {
+    min-width: max-content;
+    width: auto;
+  }
+
+  main { padding: 16px; }
+}
+
+@media(max-width: 450px) {
+  .cards { grid-template-columns: 1fr 1fr; }
+  .card strong { font-size: 23px; }
+  main { padding: 12px; }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+  <h2>CareerForge Admin</h2>
+  <button id="logoutBtn" class="logout">Log out</button>
+</header>
+
+<div class="layout">
+
+<nav>
+  <button class="navbtn active" data-section="dashboard">📊 Dashboard</button>
+  <button class="navbtn" data-section="users">👥 Registered Users</button>
+  <button class="navbtn" data-section="jobs">💼 Job Listings</button>
+  <button class="navbtn" data-section="reviews">⭐ Reviews & Ratings</button>
+</nav>
+
+<main>
+
+<!-- DASHBOARD -->
+
+<section id="dashboard" class="section active">
+
+  <h1>Dashboard Overview</h1>
+
+  <p class="subtitle">
+    Manage CareerForge users, job listings and student feedback.
+  </p>
+
+  <div class="cards">
+
+    <div class="card">
+      <p>Registered Users</p>
+      <strong id="totalUsers">—</strong>
+    </div>
+
+    <div class="card">
+      <p>Jobs Loaded</p>
+      <strong id="totalJobs">—</strong>
+    </div>
+
+    <div class="card">
+      <p>Total Reviews</p>
+      <strong id="totalReviews">—</strong>
+    </div>
+
+    <div class="card">
+      <p>Average Rating</p>
+      <strong id="averageRating">—</strong>
+    </div>
+
+  </div>
+
+  <div class="panel">
+    <h3>Welcome to CareerForge</h3>
+
+    <p class="subtitle">
+      Use the menu to manage registered users, search job vacancies
+      and review student ratings.
+    </p>
+
+    <p id="adminMessage" class="status">
+      Checking admin access...
+    </p>
+  </div>
+
+</section>
+
+<!-- REGISTERED USERS -->
+
+<section id="users" class="section">
+
+  <h1>Registered Users</h1>
+
+  <p class="subtitle">
+    View student account details and profile information saved in Firestore.
+  </p>
+
+  <div class="toolbar">
+
+    <input
+      id="userSearch"
+      placeholder="Search name, email, course, skills or role"
+    >
+
+    <button class="primary" id="refreshUsers">
+      Refresh Users
+    </button>
+
+  </div>
+
+  <div class="table-wrap">
+
+    <table>
+
+      <thead>
+        <tr>
+          <th>Name</th>
+          <th>Email</th>
+          <th>Course</th>
+          <th>Academic Year</th>
+          <th>Preferred Location</th>
+          <th>Target Job Role</th>
+          <th>Skills</th>
+          <th>Job Type</th>
+          <th>Work Mode</th>
+          <th>Registered</th>
+        </tr>
+      </thead>
+
+      <tbody id="usersBody">
+        <tr>
+          <td colspan="10">Loading users...</td>
+        </tr>
+      </tbody>
+
+    </table>
+
+  </div>
+
+</section>
+
+<!-- JOB LISTINGS -->
+
+<section id="jobs" class="section">
+
+  <h1>Job Listings</h1>
+
+  <p class="subtitle">
+    Search vacancies by role and location. The number shown is
+    the number returned by the provider.
+  </p>
+
+  <div class="toolbar">
+
+    <input id="jobRole" value="software developer" placeholder="Job role">
+
+    <input id="jobLocation" value="Bangalore" placeholder="Location">
+
+    <select id="jobPages">
+      <option value="1">1 page (up to 10)</option>
+      <option value="2">2 pages (up to 20)</option>
+      <option value="3" selected>3 pages (up to 30)</option>
+    </select>
+
+    <button class="primary" id="searchJobs">Search Jobs</button>
+
+  </div>
+
+  <div class="panel">
+
+    <strong id="jobCount">0 jobs loaded</strong>
+
+    <p id="roleCounts" class="small">
+      Search to load current vacancies.
+    </p>
+
+    <div id="jobsMessage" class="status">
+      Jobs will appear here.
+    </div>
+
+  </div>
+
+  <div id="jobsList"></div>
+
+</section>
+
+<!-- REVIEWS -->
+
+<section id="reviews" class="section">
+
+  <h1>Reviews & Ratings</h1>
+
+  <p class="subtitle">
+    Student feedback submitted through the CareerForge review page.
+  </p>
+
+  <div class="cards">
+
+    <div class="card">
+      <p>Total Reviews</p>
+      <strong id="reviewCountCard">—</strong>
+    </div>
+
+    <div class="card">
+      <p>Average Rating</p>
+      <strong id="reviewAverageCard">—</strong>
+    </div>
+
+  </div>
+
+  <div class="toolbar">
+    <button class="primary" id="refreshReviews">Refresh Reviews</button>
+  </div>
+
+  <div id="reviewsMessage" class="status">
+    Loading reviews...
+  </div>
+
+  <div id="reviewsList"></div>
+
+</section>
+
+</main>
+</div>
+
+<script type="module">
+
+import { auth, db } from "./js/firebase-config.js";
+
+import {
+  onAuthStateChanged,
+  signOut
+} from "https://www.gstatic.com/firebasejs/12.19.0/firebase-auth.js";
+
+import {
+  collection,
+  doc,
+  getDoc,
+  getDocs,
+  query,
+  orderBy
+} from "https://www.gstatic.com/firebasejs/12.19.0/firebase-firestore.js";
+
+const $ = id => document.getElementById(id);
+
+let activeAdmin = false;
+let allUsers = [];
+let allReviews = [];
+let lastJobs = [];
+
+function setMessage(id, message) {
+  $(id).textContent = message;
+}
+
+function safeDate(value) {
+  if (value?.toDate) {
+    return value.toDate().toLocaleDateString();
+  }
+
+  if (typeof value === "string" || typeof value === "number") {
+    const date = new Date(value);
+
+    if (!Number.isNaN(date.getTime())) {
+      return date.toLocaleDateString();
+    }
+  }
+
+  return "—";
+}
+
+// Convert skills into readable text.
+
+function formatSkills(skills) {
+  if (Array.isArray(skills)) {
+    return skills.length ? skills.join(", ") : "—";
+  }
+
+  if (typeof skills === "string") {
+    return skills.trim() || "—";
+  }
+
+  return "—";
+}
+
+// NAVIGATION
+
+function showSection(name) {
+
+  document.querySelectorAll(".section").forEach(section => {
+    section.classList.toggle("active", section.id === name);
+  });
+
+  document.querySelectorAll(".navbtn").forEach(button => {
+    button.classList.toggle("active", button.dataset.section === name);
+  });
+
+  if (name === "users") loadUsers();
+  if (name === "reviews") loadReviews();
+}
+
+document.querySelectorAll(".navbtn").forEach(button => {
+  button.addEventListener("click", () => {
+    showSection(button.dataset.section);
+  });
+});
+
+// ADMIN AUTHENTICATION
+
+onAuthStateChanged(auth, async user => {
+
+  if (!user) {
+    window.location.replace("admin-login.html");
+    return;
+  }
+
+  try {
+
+    const adminSnapshot = await getDoc(doc(db, "admins", user.uid));
+
+    const adminData = adminSnapshot.exists()
+      ? adminSnapshot.data()
+      : null;
+
+    if (
+      !adminData ||
+      adminData.active !== true ||
+      String(adminData.email || "").toLowerCase() !==
+      String(user.email || "").toLowerCase()
+    ) {
+
+      setMessage(
+        "adminMessage",
+        "Access denied. This account is not an active administrator."
+      );
+
+      await signOut(auth);
+      window.location.replace("admin-login.html");
+      return;
+    }
+
+    activeAdmin = true;
+
+    setMessage(
+      "adminMessage",
+      "Admin access verified. Welcome to the CareerForge Admin Dashboard."
+    );
+
+    await Promise.allSettled([
+      loadUsers(),
+      loadReviews()
+    ]);
+
+  } catch (error) {
+
+    console.error("Admin verification failed:", error);
+
+    setMessage(
+      "adminMessage",
+      "Could not verify admin access. Check the admins document and Firestore rules."
+    );
+  }
+
+});
+
+// LOGOUT
+
+$("logoutBtn").addEventListener("click", async () => {
+
+  try {
+    await signOut(auth);
+    window.location.replace("admin-login.html");
+  } catch (error) {
+    console.error("Logout error:", error);
+    alert("Unable to log out. Please try again.");
+  }
+
+});
+
+// LOAD REGISTERED USERS
+
+async function loadUsers() {
+
+  if (!activeAdmin) return;
+
+  const body = $("usersBody");
+
+  body.replaceChildren();
+
+  const loadingRow = document.createElement("tr");
+  const loadingCell = document.createElement("td");
+
+  loadingCell.colSpan = 10;
+  loadingCell.textContent = "Loading users...";
+
+  loadingRow.appendChild(loadingCell);
+  body.appendChild(loadingRow);
+
+  try {
+
+    const snapshot = await getDocs(collection(db, "users"));
+
+    allUsers = snapshot.docs.map(item => ({
+      id: item.id,
+      ...item.data()
+    }));
+
+    $("totalUsers").textContent = allUsers.length;
+
+    renderUsers();
+
+  } catch (error) {
+
+    console.error("User loading failed:", error);
+
+    body.replaceChildren();
+
+    const row = document.createElement("tr");
+    const cell = document.createElement("td");
+
+    cell.colSpan = 10;
+    cell.textContent =
+      "Could not load users. Check Firestore permissions.";
+
+    row.appendChild(cell);
+    body.appendChild(row);
+
+  }
+
+}
+
+// DISPLAY REGISTERED USERS
+
+function renderUsers() {
+
+  const body = $("usersBody");
+  body.replaceChildren();
+
+  const search = $("userSearch").value.trim().toLowerCase();
+
+  const filtered = allUsers.filter(user => {
+
+    const searchableValues = [
+      user.fullName,
+      user.name,
+      user.email,
+      user.course,
+      user.year,
+      user.studyYear,
+      user.location,
+      user.targetRole,
+      user.preferredJobType,
+      user.preferredWorkMode,
+      formatSkills(user.skills)
+    ];
+
+    return searchableValues.some(value =>
+      String(value || "").toLowerCase().includes(search)
+    );
+
+  });
+
+  if (!filtered.length) {
+
+    const row = document.createElement("tr");
+    const cell = document.createElement("td");
+
+    cell.colSpan = 10;
+    cell.textContent = "No matching users found.";
+
+    row.appendChild(cell);
+    body.appendChild(row);
+
+    return;
+  }
+
+  filtered.forEach(user => {
+
+    const row = document.createElement("tr");
+
+    const values = [
+      user.fullName || user.name || "—",
+      user.email || "—",
+      user.course || "—",
+      user.year || user.studyYear || "—",
+      user.location || "—",
+      user.targetRole || "—",
+      formatSkills(user.skills),
+      user.preferredJobType || "—",
+      user.preferredWorkMode || "—",
+      safeDate(user.createdAt)
+    ];
+
+    values.forEach(value => {
+
+      const cell = document.createElement("td");
+
+      // textContent prevents saved user input from being treated as HTML.
+      cell.textContent = String(value);
+
+      row.appendChild(cell);
+
+    });
+
+    body.appendChild(row);
+
+  });
+
+}
+
+$("userSearch").addEventListener("input", renderUsers);
+$("refreshUsers").addEventListener("click", loadUsers);
+
+// LOAD REVIEWS
+
+async function loadReviews() {
+
+  if (!activeAdmin) return;
+
+  setMessage("reviewsMessage", "Loading reviews...");
+  $("reviewsList").replaceChildren();
+
+  try {
+
+    const reviewQuery = query(
+      collection(db, "reviews"),
+      orderBy("createdAt", "desc")
+    );
+
+    const snapshot = await getDocs(reviewQuery);
+
+    allReviews = snapshot.docs.map(item => ({
+      id: item.id,
+      ...item.data()
+    }));
+
+    const average = allReviews.length
+      ? allReviews.reduce(
+          (sum, item) => sum + (Number(item.rating) || 0),
+          0
+        ) / allReviews.length
+      : 0;
+
+    $("totalReviews").textContent = allReviews.length;
+    $("averageRating").textContent = average.toFixed(1) + " / 5";
+    $("reviewCountCard").textContent = allReviews.length;
+    $("reviewAverageCard").textContent = average.toFixed(1) + " / 5";
+
+    setMessage(
+      "reviewsMessage",
+      allReviews.length
+        ? `${allReviews.length} reviews loaded.`
+        : "No reviews have been submitted yet."
+    );
+
+    allReviews.forEach(review => {
+
+      const card = document.createElement("article");
+      card.className = "review";
+
+      const title = document.createElement("h3");
+      title.textContent = review.category || "General review";
+
+      const stars = document.createElement("div");
+      stars.className = "stars";
+
+      const rating = Math.max(
+        0,
+        Math.min(5, Math.floor(Number(review.rating) || 0))
+      );
+
+      stars.textContent =
+        "★".repeat(rating) + "☆".repeat(5 - rating);
+
+      const email = document.createElement("p");
+      email.textContent =
+        "Student: " + (review.email || "Email unavailable");
+
+      const comment = document.createElement("p");
+      comment.textContent = review.comment || "";
+
+      const date = document.createElement("p");
+      date.className = "small";
+      date.textContent = "Submitted: " + safeDate(review.createdAt);
+
+      card.append(title, stars, email, comment, date);
+      $("reviewsList").appendChild(card);
+
+    });
+
+  } catch (error) {
+
+    console.error("Review loading failed:", error);
+
+    setMessage(
+      "reviewsMessage",
+      "Could not load reviews. Check Firestore rules and the reviews collection."
+    );
+
+  }
+
+}
+
+$("refreshReviews").addEventListener("click", loadReviews);
+
+// JOB SEARCH
+
+function getJobsFromResponse(data) {
+
+  if (Array.isArray(data.jobs)) return data.jobs;
+  if (Array.isArray(data.data?.jobs)) return data.data.jobs;
+  if (Array.isArray(data.data)) return data.data;
+
+  return [];
+}
+
+$("searchJobs").addEventListener("click", loadJobs);
+
+async function loadJobs() {
+
+  if (!activeAdmin) return;
+
+  const role = $("jobRole").value.trim();
+  const location = $("jobLocation").value.trim() || "India";
+
+  const pages = Math.min(
+    3,
+    Math.max(1, Number($("jobPages").value) || 1)
+  );
+
+  if (!role) {
+    setMessage("jobsMessage", "Enter a job role first.");
+    return;
+  }
+
+  $("searchJobs").disabled = true;
+  $("jobsList").replaceChildren();
+
+  setMessage("jobsMessage", "Fetching vacancies. Please wait...");
+  $("jobCount").textContent = "Loading jobs...";
+
+  try {
+
+    const params = new URLSearchParams({
+      query: role,
+      location: location,
+      num_pages: String(pages)
+    });
+
+    const response = await fetch(
+      "/.netlify/functions/jobs?" + params.toString(),
+      { cache: "no-store" }
+    );
+
+    const raw = await response.text();
+
+    let data;
+
+    try {
+      data = JSON.parse(raw);
+    } catch {
+      throw new Error(
+        "The jobs endpoint returned a non-JSON response. Run the site through Netlify Dev, not Live Server alone."
+      );
+    }
+
+    if (!response.ok || data.success === false) {
+      throw new Error(
+        data.error || `Job request failed (HTTP ${response.status}).`
+      );
+    }
+
+    lastJobs = getJobsFromResponse(data);
+
+    $("totalJobs").textContent = lastJobs.length;
+    $("jobCount").textContent =
+      `${lastJobs.length} jobs loaded for "${role}"`;
+
+    setMessage(
+      "jobsMessage",
+      lastJobs.length
+        ? "Showing vacancies returned by the job provider."
+        : "No vacancies returned. Try another role or location."
+    );
+
+    $("roleCounts").textContent =
+      `Search role: ${role}. Results returned: ${lastJobs.length}. Counts are based on these results, not all vacancies online.`;
+
+    lastJobs.forEach(job => {
+
+      const card = document.createElement("article");
+      card.className = "job-card";
+
+      const title = document.createElement("h3");
+      title.textContent =
+        job.job_title || job.title || "Job title not specified";
+
+      const company = document.createElement("p");
+
+      company.textContent =
+        `${job.employer_name || job.company_name || "Company not specified"} • ${
+          job.location ||
+          [
+            job.job_city,
+            job.job_state,
+            job.job_country
+          ].filter(Boolean).join(", ") ||
+          location
+        }`;
+
+      const type = document.createElement("p");
+
+      type.textContent =
+        `Type: ${
+          job.job_employment_type ||
+          job.employment_type ||
+          "Not specified"
+        }${
+          job.job_is_remote || job.remote ? " • Remote" : ""
+        }`;
+
+      const posted = document.createElement("p");
+
+      posted.textContent =
+        "Posted: " +
+        safeDate(
+          job.job_posted_at_datetime_utc ||
+          job.job_posted_at ||
+          job.posted_at
+        );
+
+      card.append(title, company, type, posted);
+
+      const applyUrl = job.job_apply_link || job.apply_url;
+
+      if (applyUrl) {
+
+        try {
+
+          const parsed = new URL(applyUrl);
+
+          if (
+            parsed.protocol === "https:" ||
+            parsed.protocol === "http:"
+          ) {
+
+            const link = document.createElement("a");
+
+            link.href = parsed.href;
+            link.target = "_blank";
+            link.rel = "noopener noreferrer";
+            link.textContent = "View / Apply";
+
+            card.appendChild(link);
+          }
+
+        } catch {
+          // Ignore invalid application URLs.
+        }
+
+      }
+
+      $("jobsList").appendChild(card);
+
+    });
+
+  } catch (error) {
+
+    console.error("Job search failed:", error);
+
+    $("jobCount").textContent = "0 jobs loaded";
+    $("totalJobs").textContent = "0";
+
+    setMessage(
+      "jobsMessage",
+      error.message || "Could not load jobs."
+    );
+
+  } finally {
+
+    $("searchJobs").disabled = false;
+
+  }
+
+}
+
+</script>
+
+</body>
+</html>

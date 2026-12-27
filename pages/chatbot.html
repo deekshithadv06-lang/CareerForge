@@ -1,0 +1,400 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Career Assistant | careerforge</title>
+
+    <link rel="stylesheet" href="../css/style.css">
+    <link rel="stylesheet" href="../css/chatbot.css">
+</head>
+
+<body>
+
+    <!-- =========================
+         NAVBAR
+    ========================== -->
+
+    <header class="chatbot-navbar">
+
+        <a href="../dashboard.html" class="chatbot-logo">
+            <span class="logo-mark">B</span>
+            <span>careerforge</span>
+        </a>
+
+        <nav class="chatbot-nav">
+
+            <a href="../dashboard.html">Dashboard</a>
+
+            <a href="jobs.html">Find Jobs</a>
+
+            <a href="interview.html">Interview Prep</a>
+
+            <a href="chatbot.html" class="active">
+                Career Assistant
+            </a>
+
+            <a href="applications.html">Applications</a>
+
+            <a href="profile.html">Profile</a>
+
+        </nav>
+
+        <button
+            type="button"
+            id="chatbotLogoutBtn"
+            class="chatbot-logout"
+        >
+            Logout
+        </button>
+
+    </header>
+
+
+    <!-- =========================
+         MAIN
+    ========================== -->
+
+    <main class="chatbot-main">
+
+        <!-- PAGE HEADING -->
+
+        <section class="chatbot-heading">
+
+            <span class="section-label">
+                CAREER ASSISTANT
+            </span>
+
+            <h1>
+                Your Personal
+                <span>Career Assistant.</span>
+            </h1>
+
+            <p>
+                Ask questions about jobs, skills, interviews,
+                resumes and career preparation.
+            </p>
+
+        </section>
+
+
+        <!-- =========================
+             CHAT AREA
+        ========================== -->
+
+        <section class="chat-wrapper">
+
+            <!-- CHAT HEADER -->
+
+            <div class="chat-header">
+
+                <div class="assistant-profile">
+
+                    <div class="assistant-avatar">
+                        B
+                    </div>
+
+                    <div>
+
+                        <h2>
+                            careerforge Assistant
+                        </h2>
+
+                        <span class="assistant-status">
+                            <span class="status-dot"></span>
+                            Career Assistant
+                        </span>
+
+                    </div>
+
+                </div>
+
+                <button
+                    type="button"
+                    id="clearChatBtn"
+                    class="clear-chat-btn"
+                >
+                    Clear Chat
+                </button>
+
+            </div>
+
+
+            <!-- =========================
+                 MESSAGES
+            ========================== -->
+
+            <div
+                id="chatMessages"
+                class="chat-messages"
+            >
+
+                <!-- Welcome message -->
+
+                <div class="message assistant-message">
+
+                    <div class="message-avatar">
+                        B
+                    </div>
+
+                    <div class="message-content">
+
+                        <div class="message-bubble">
+
+                            <p>
+                                Hi! I'm your careerforge Career Assistant.
+                            </p>
+
+                            <p>
+                                I can help you with job searches,
+                                interview preparation, skills,
+                                resumes and career-related questions.
+                            </p>
+
+                        </div>
+
+                        <span class="message-time">
+                            Assistant
+                        </span>
+
+                    </div>
+
+                </div>
+
+
+                <!-- Suggested questions -->
+
+                <div class="suggested-questions">
+
+                    <p>
+                        Try asking:
+                    </p>
+
+                    <div class="suggestion-list">
+
+                        <button
+                            type="button"
+                            class="suggestion-btn"
+                            data-question="What skills should I learn for a Data Analyst job?"
+                        >
+                            Skills for Data Analyst
+                        </button>
+
+                        <button
+                            type="button"
+                            class="suggestion-btn"
+                            data-question="How should I prepare for a technical interview?"
+                        >
+                            Technical Interview Tips
+                        </button>
+
+                        <button
+                            type="button"
+                            class="suggestion-btn"
+                            data-question="How can I improve my resume?"
+                        >
+                            Improve My Resume
+                        </button>
+
+                        <button
+                            type="button"
+                            class="suggestion-btn"
+                            data-question="What are the common HR interview questions?"
+                        >
+                            HR Questions
+                        </button>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+
+            <!-- =========================
+                 TYPING INDICATOR
+            ========================== -->
+
+            <div
+                id="typingIndicator"
+                class="typing-indicator"
+                hidden
+            >
+
+                <div class="message-avatar">
+                    B
+                </div>
+
+                <div class="typing-bubble">
+
+                    <span></span>
+                    <span></span>
+                    <span></span>
+
+                </div>
+
+            </div>
+
+
+            <!-- =========================
+                 CHAT INPUT
+            ========================== -->
+
+            <form
+                id="chatForm"
+                class="chat-input-area"
+            >
+
+                <textarea
+                    id="chatInput"
+                    rows="1"
+                    placeholder="Ask your career question..."
+                    autocomplete="off"
+                ></textarea>
+
+                <button
+                    type="submit"
+                    id="sendChatBtn"
+                    class="send-chat-btn"
+                    aria-label="Send message"
+                >
+                    Send
+                </button>
+
+            </form>
+
+            <p class="chat-disclaimer">
+                careerforge Career Assistant provides career guidance.
+                Always verify important job and company information
+                from official sources.
+            </p>
+
+        </section>
+
+
+        <!-- =========================
+             ASSISTANT CAPABILITIES
+        ========================== -->
+
+        <section class="assistant-capabilities">
+
+            <div class="capabilities-heading">
+
+                <span class="section-label">
+                    WHAT I CAN HELP WITH
+                </span>
+
+                <h2>
+                    Career Support in One Place
+                </h2>
+
+            </div>
+
+
+            <div class="capability-grid">
+
+                <div class="capability-card">
+
+                    <div class="capability-icon">
+                        J
+                    </div>
+
+                    <h3>
+                        Job Search
+                    </h3>
+
+                    <p>
+                        Understand job roles and find opportunities
+                        based on your skills.
+                    </p>
+
+                </div>
+
+
+                <div class="capability-card">
+
+                    <div class="capability-icon">
+                        S
+                    </div>
+
+                    <h3>
+                        Skill Guidance
+                    </h3>
+
+                    <p>
+                        Discover the skills and technologies needed
+                        for your target career.
+                    </p>
+
+                </div>
+
+
+                <div class="capability-card">
+
+                    <div class="capability-icon">
+                        I
+                    </div>
+
+                    <h3>
+                        Interview Help
+                    </h3>
+
+                    <p>
+                        Practice technical, aptitude and HR
+                        interview questions.
+                    </p>
+
+                </div>
+
+
+                <div class="capability-card">
+
+                    <div class="capability-icon">
+                        R
+                    </div>
+
+                    <h3>
+                        Resume Guidance
+                    </h3>
+
+                    <p>
+                        Get suggestions for improving your resume
+                        and presenting your skills.
+                    </p>
+
+                </div>
+
+            </div>
+
+        </section>
+
+    </main>
+
+
+    <!-- =========================
+         FOOTER
+    ========================== -->
+
+    <footer class="chatbot-footer">
+
+        <p>
+            © 2026 careerforge. Find Opportunities. Prepare with Confidence.
+        </p>
+
+    </footer>
+
+
+    <!-- =========================
+         JAVASCRIPT
+    ========================== -->
+
+    <script
+        type="module"
+        src="../js/chatbot.js"
+    ></script>
+
+</body>
+
+</html>

@@ -1,0 +1,340 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>CareerForge | Admin Login</title>
+
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: Arial, sans-serif;
+      min-height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      background: linear-gradient(135deg, #0f172a, #1e3a8a);
+      padding: 20px;
+    }
+
+    .login-box {
+      width: 100%;
+      max-width: 420px;
+      background: #fff;
+      padding: 35px;
+      border-radius: 16px;
+      box-shadow: 0 15px 40px rgba(0, 0, 0, 0.25);
+    }
+
+    .logo {
+      text-align: center;
+      color: #1d4ed8;
+      font-size: 30px;
+      font-weight: bold;
+      margin-bottom: 8px;
+    }
+
+    .subtitle {
+      text-align: center;
+      color: #64748b;
+      margin-bottom: 28px;
+      line-height: 1.5;
+    }
+
+    h2 {
+      color: #0f172a;
+      text-align: center;
+      margin-bottom: 25px;
+      font-size: 22px;
+    }
+
+    label {
+      display: block;
+      color: #334155;
+      font-weight: bold;
+      margin: 16px 0 8px;
+    }
+
+    input {
+      width: 100%;
+      padding: 13px;
+      border: 1px solid #cbd5e1;
+      border-radius: 8px;
+      font-size: 15px;
+      outline: none;
+    }
+
+    input:focus {
+      border-color: #2563eb;
+      box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.12);
+    }
+
+    button {
+      width: 100%;
+      margin-top: 24px;
+      padding: 14px;
+      background: #2563eb;
+      color: #fff;
+      border: none;
+      border-radius: 8px;
+      font-size: 16px;
+      font-weight: bold;
+      cursor: pointer;
+    }
+
+    button:hover {
+      background: #1d4ed8;
+    }
+
+    button:disabled {
+      opacity: 0.65;
+      cursor: not-allowed;
+    }
+
+    #message {
+      margin-top: 16px;
+      text-align: center;
+      font-size: 14px;
+      line-height: 1.5;
+      overflow-wrap: anywhere;
+    }
+
+    .back-link {
+      display: block;
+      text-align: center;
+      margin-top: 22px;
+      color: #2563eb;
+      text-decoration: none;
+      font-size: 14px;
+    }
+
+    .back-link:hover {
+      text-decoration: underline;
+    }
+
+    .notice {
+      margin-top: 18px;
+      padding: 10px;
+      background: #eff6ff;
+      border-radius: 7px;
+      color: #1e40af;
+      text-align: center;
+      font-size: 12px;
+      line-height: 1.5;
+    }
+  </style>
+</head>
+
+<body>
+
+  <main class="login-box">
+
+    <div class="logo">CareerForge</div>
+
+    <p class="subtitle">
+      Find Opportunities. Prepare with Confidence.
+    </p>
+
+    <h2>Administrator Login</h2>
+
+    <form id="adminForm">
+
+      <label for="email">Admin Email</label>
+
+      <input
+        type="email"
+        id="email"
+        placeholder="Enter admin email"
+        autocomplete="username"
+        required
+      >
+
+      <label for="password">Password</label>
+
+      <input
+        type="password"
+        id="password"
+        placeholder="Enter password"
+        autocomplete="current-password"
+        required
+      >
+
+      <button id="loginButton" type="submit">
+        Login as Admin
+      </button>
+
+      <p id="message" role="status" aria-live="polite"></p>
+
+    </form>
+
+    <div class="notice">
+      Authorized administrators only.
+    </div>
+
+    <a class="back-link" href="index.html">
+      ← Back to Home
+    </a>
+
+  </main>
+
+  <script type="module">
+
+    import { auth, db } from "./js/firebase-config.js";
+
+    import {
+      signInWithEmailAndPassword,
+      signOut
+    } from "https://www.gstatic.com/firebasejs/12.19.0/firebase-auth.js";
+
+    import {
+      doc,
+      getDoc
+    } from "https://www.gstatic.com/firebasejs/12.19.0/firebase-firestore.js";
+
+    const form = document.getElementById("adminForm");
+    const emailInput = document.getElementById("email");
+    const passwordInput = document.getElementById("password");
+    const loginButton = document.getElementById("loginButton");
+    const message = document.getElementById("message");
+
+    function showMessage(text, success = false) {
+      message.textContent = text;
+      message.style.color = success ? "#15803d" : "#b91c1c";
+    }
+
+    form.addEventListener("submit", async (event) => {
+
+      event.preventDefault();
+
+      const email = emailInput.value.trim();
+      const password = passwordInput.value;
+
+      loginButton.disabled = true;
+      showMessage("Checking login...", true);
+
+      let signedInUser = null;
+
+      try {
+
+        // Step 1: Authenticate admin using Firebase.
+
+        const credential = await signInWithEmailAndPassword(
+          auth,
+          email,
+          password
+        );
+
+        signedInUser = credential.user;
+
+        console.log("Firebase login successful.");
+        console.log("Admin UID:", signedInUser.uid);
+
+        // Step 2: Check the admin document in Firestore.
+
+        const adminRef = doc(db, "admins", signedInUser.uid);
+
+        const adminSnapshot = await getDoc(adminRef);
+
+        if (!adminSnapshot.exists()) {
+
+          await signOut(auth);
+          signedInUser = null;
+
+          showMessage(
+            "No admin record found. Check the admin document ID."
+          );
+
+          return;
+        }
+
+        const adminData = adminSnapshot.data();
+
+        // Step 3: Verify admin email and active status.
+
+        if (
+          String(adminData.email || "").toLowerCase() !==
+          String(signedInUser.email || "").toLowerCase() ||
+          adminData.active !== true
+        ) {
+
+          await signOut(auth);
+          signedInUser = null;
+
+          showMessage(
+            "This account is not authorized as an active administrator."
+          );
+
+          return;
+        }
+
+        // Step 4: Redirect to the admin dashboard.
+
+        showMessage("Admin verified! Opening dashboard...", true);
+
+        window.location.replace("admin-dashboard.html");
+
+      } catch (error) {
+
+        console.error(
+          "Admin login error:",
+          error.code,
+          error.message
+        );
+
+        if (
+          error.code === "permission-denied" ||
+          error.code === "firestore/permission-denied"
+        ) {
+
+          showMessage(
+            "Login succeeded, but Firestore denied access. Check your Firestore rules."
+          );
+
+        } else if (error.code === "auth/invalid-credential") {
+
+          showMessage(
+            "Incorrect admin email or password."
+          );
+
+        } else if (error.code === "auth/too-many-requests") {
+
+          showMessage(
+            "Too many attempts. Please wait before trying again."
+          );
+
+        } else {
+
+          showMessage(
+            "Login error: " +
+            (error.code || error.message || "Unknown error")
+          );
+        }
+
+        if (signedInUser) {
+
+          try {
+            await signOut(auth);
+          } catch (signOutError) {
+            console.error("Sign-out error:", signOutError);
+          }
+
+        }
+
+      } finally {
+
+        loginButton.disabled = false;
+
+      }
+
+    });
+
+  </script>
+
+</body>
+</html>

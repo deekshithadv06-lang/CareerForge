@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Login | CareerForge</title>
+
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/login.css">
+</head>
+
+<body class="login-page">
+
+    <!-- HEADER -->
+    <header class="login-header">
+
+        <!-- LEFT -->
+        <a href="index.html" class="back-home">
+            ← Back to Home
+        </a>
+
+        <!-- RIGHT -->
+        <a href="index.html" class="brand">
+            <span class="brand-mark">C</span>
+            <span>CareerForge</span>
+        </a>
+
+    </header>
+
+
+    <!-- MAIN -->
+    <main class="login-main">
+
+        <section class="login-card">
+
+            <!-- HEADING -->
+            <div class="login-heading">
+
+                <div class="heading-icon">
+                    C
+                </div>
+
+                <span class="eyebrow">
+                    WELCOME BACK
+                </span>
+
+                <h1>
+                    Sign in to CareerForge
+                </h1>
+
+                <p>
+                    Continue your journey toward your next opportunity.
+                </p>
+
+            </div>
+
+
+            <!-- LOGIN FORM -->
+            <form id="loginForm" class="login-form">
+
+                <!-- EMAIL -->
+                <div class="form-group">
+
+                    <label for="email">
+                        Email Address
+                    </label>
+
+                    <input
+                        type="email"
+                        id="email"
+                        name="email"
+                        placeholder="Enter your email address"
+                        autocomplete="email"
+                        required
+                    >
+
+                </div>
+
+
+                <!-- PASSWORD -->
+                <div class="form-group">
+
+                    <div class="password-label-row">
+
+                        <label for="password">
+                            Password
+                        </label>
+
+                        <button
+                            type="button"
+                            id="forgotPassword"
+                            class="forgot-password"
+                        >
+                            Forgot Password?
+                        </button>
+
+                    </div>
+
+                    <input
+                        type="password"
+                        id="password"
+                        name="password"
+                        placeholder="Enter your password"
+                        autocomplete="current-password"
+                        required
+                    >
+
+                </div>
+
+
+                <!-- SHOW PASSWORD -->
+                <div class="password-option">
+
+                    <label>
+
+                        <input
+                            type="checkbox"
+                            id="showPassword"
+                        >
+
+                        <span>
+                            Show Password
+                        </span>
+
+                    </label>
+
+                </div>
+
+
+                <!-- MESSAGE -->
+                <div
+                    id="loginMessage"
+                    class="login-message"
+                    aria-live="polite"
+                ></div>
+
+
+                <!-- LOGIN BUTTON -->
+                <button
+                    type="submit"
+                    class="login-button"
+                >
+                    <span>Sign In</span>
+                    <span class="button-arrow">→</span>
+                </button>
+
+            </form>
+
+
+            <!-- REGISTER -->
+            <div class="register-section">
+
+                <span>
+                    Don't have an account?
+                </span>
+
+                <a href="register.html">
+                    Create an account
+                </a>
+
+            </div>
+
+        </section>
+
+    </main>
+
+
+    <!-- FOOTER -->
+    <footer class="login-footer">
+
+        © 2026 CareerForge · Find Opportunities. Prepare with Confidence.
+
+    </footer>
+
+
+    <!-- FIREBASE AUTH -->
+    <script
+        type="module"
+        src="js/auth.js"
+    ></script>
+
+</body>
+</html>

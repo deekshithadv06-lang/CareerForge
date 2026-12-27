@@ -1,0 +1,536 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Application Tracker | careerforge</title>
+
+    <link rel="stylesheet" href="../css/style.css">
+    <link rel="stylesheet" href="../css/applications.css">
+</head>
+
+<body>
+
+    <!-- ================= NAVBAR ================= -->
+
+    <header class="dashboard-navbar">
+
+        <a href="../dashboard.html" class="brand">
+            <span class="brand-mark">B</span>
+            <span>careerforge</span>
+        </a>
+
+        <nav class="dashboard-nav">
+            <a href="../dashboard.html">Dashboard</a>
+            <a href="jobs.html">Jobs</a>
+            <a href="interview.html">Interview Prep</a>
+            <a href="mock-interview.html">Mock Interview</a>
+            <a href="applications.html" class="active">Applications</a>
+        </nav>
+
+        <div class="dashboard-profile">
+            <a href="profile.html" class="profile-mini">
+                <span class="profile-avatar">U</span>
+                <span id="navUserName">User</span>
+            </a>
+
+            <button id="logoutBtn" class="logout-btn">
+                Logout
+            </button>
+        </div>
+
+    </header>
+
+
+    <!-- ================= MAIN ================= -->
+
+    <main class="applications-main">
+
+        <!-- Page Heading -->
+
+        <section class="applications-heading">
+
+            <div>
+                <span class="section-label">APPLICATION MANAGEMENT</span>
+
+                <h1>
+                    Track Your <span>Applications.</span>
+                </h1>
+
+                <p>
+                    Keep all your job applications organized and monitor
+                    your progress from application to selection.
+                </p>
+            </div>
+
+            <button id="addApplicationBtn" class="primary-btn">
+                + Add Application
+            </button>
+
+        </section>
+
+
+        <!-- ================= STATS ================= -->
+
+        <section class="application-stats">
+
+            <div class="application-stat-card">
+                <span class="stat-icon">01</span>
+                <div>
+                    <strong id="totalApplications">0</strong>
+                    <p>Total Applications</p>
+                </div>
+            </div>
+
+            <div class="application-stat-card">
+                <span class="stat-icon">02</span>
+                <div>
+                    <strong id="activeApplications">0</strong>
+                    <p>Active Applications</p>
+                </div>
+            </div>
+
+            <div class="application-stat-card">
+                <span class="stat-icon">03</span>
+                <div>
+                    <strong id="interviewApplications">0</strong>
+                    <p>Interviews</p>
+                </div>
+            </div>
+
+            <div class="application-stat-card">
+                <span class="stat-icon">04</span>
+                <div>
+                    <strong id="selectedApplications">0</strong>
+                    <p>Selected</p>
+                </div>
+            </div>
+
+        </section>
+
+
+        <!-- ================= FILTERS ================= -->
+
+        <section class="application-controls">
+
+            <div class="application-search">
+
+                <label for="applicationSearch">
+                    Search Applications
+                </label>
+
+                <input
+                    type="search"
+                    id="applicationSearch"
+                    placeholder="Search company or job role..."
+                >
+
+            </div>
+
+
+            <div class="application-filter">
+
+                <label for="statusFilter">
+                    Filter by Status
+                </label>
+
+                <select id="statusFilter">
+
+                    <option value="all">
+                        All Applications
+                    </option>
+
+                    <option value="Applied">
+                        Applied
+                    </option>
+
+                    <option value="Shortlisted">
+                        Shortlisted
+                    </option>
+
+                    <option value="Interview">
+                        Interview
+                    </option>
+
+                    <option value="Selected">
+                        Selected
+                    </option>
+
+                    <option value="Rejected">
+                        Rejected
+                    </option>
+
+                </select>
+
+            </div>
+
+        </section>
+
+
+        <!-- ================= APPLICATION LIST ================= -->
+
+        <section class="application-list-section">
+
+            <div class="list-heading">
+
+                <div>
+                    <span class="section-label">
+                        MY APPLICATIONS
+                    </span>
+
+                    <h2>
+                        Application History
+                    </h2>
+                </div>
+
+                <span id="applicationCount" class="application-count">
+                    0 applications
+                </span>
+
+            </div>
+
+
+            <!-- Applications will be inserted by JavaScript -->
+
+            <div
+                id="applicationsContainer"
+                class="applications-container"
+            >
+
+                <div class="empty-applications">
+
+                    <div class="empty-icon">
+                        +
+                    </div>
+
+                    <h3>
+                        No applications yet
+                    </h3>
+
+                    <p>
+                        Start tracking your job applications by adding
+                        your first application.
+                    </p>
+
+                    <button
+                        id="emptyAddBtn"
+                        class="primary-btn"
+                    >
+                        Add Your First Application
+                    </button>
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- ================= APPLICATION TIPS ================= -->
+
+        <section class="application-tips">
+
+            <div class="tips-heading">
+
+                <span class="section-label">
+                    APPLICATION MANAGEMENT
+                </span>
+
+                <h2>
+                    Stay Organized During Your Job Search
+                </h2>
+
+                <p>
+                    Keep your application information updated so you
+                    always know where you stand with each opportunity.
+                </p>
+
+            </div>
+
+
+            <div class="tips-grid">
+
+                <div class="tip-card">
+
+                    <span>01</span>
+
+                    <h3>
+                        Update Status
+                    </h3>
+
+                    <p>
+                        Change your application status whenever you
+                        receive a response from a company.
+                    </p>
+
+                </div>
+
+
+                <div class="tip-card">
+
+                    <span>02</span>
+
+                    <h3>
+                        Track Deadlines
+                    </h3>
+
+                    <p>
+                        Record application deadlines so important
+                        opportunities are not missed.
+                    </p>
+
+                </div>
+
+
+                <div class="tip-card">
+
+                    <span>03</span>
+
+                    <h3>
+                        Save Important Notes
+                    </h3>
+
+                    <p>
+                        Store interview dates, recruiter details,
+                        preparation notes and other useful information.
+                    </p>
+
+                </div>
+
+            </div>
+
+        </section>
+
+    </main>
+
+
+    <!-- ================= ADD APPLICATION MODAL ================= -->
+
+    <div
+        id="applicationModal"
+        class="application-modal"
+        hidden
+    >
+
+        <div class="modal-overlay" id="modalOverlay"></div>
+
+        <div class="application-modal-box">
+
+            <div class="modal-header">
+
+                <div>
+                    <span class="section-label">
+                        NEW APPLICATION
+                    </span>
+
+                    <h2>
+                        Add Job Application
+                    </h2>
+                </div>
+
+                <button
+                    type="button"
+                    id="closeApplicationModal"
+                    class="close-modal"
+                >
+                    ×
+                </button>
+
+            </div>
+
+
+            <form id="applicationForm">
+
+                <div class="modal-form-grid">
+
+                    <!-- Company -->
+
+                    <div class="modal-field">
+
+                        <label for="companyName">
+                            Company Name *
+                        </label>
+
+                        <input
+                            type="text"
+                            id="companyName"
+                            placeholder="Example: Google"
+                            required
+                        >
+
+                    </div>
+
+
+                    <!-- Job Role -->
+
+                    <div class="modal-field">
+
+                        <label for="jobRole">
+                            Job Role *
+                        </label>
+
+                        <input
+                            type="text"
+                            id="jobRole"
+                            placeholder="Example: Software Developer"
+                            required
+                        >
+
+                    </div>
+
+
+                    <!-- Applied Date -->
+
+                    <div class="modal-field">
+
+                        <label for="appliedDate">
+                            Applied Date *
+                        </label>
+
+                        <input
+                            type="date"
+                            id="appliedDate"
+                            required
+                        >
+
+                    </div>
+
+
+                    <!-- Deadline -->
+
+                    <div class="modal-field">
+
+                        <label for="applicationDeadline">
+                            Application Deadline
+                        </label>
+
+                        <input
+                            type="date"
+                            id="applicationDeadline"
+                        >
+
+                    </div>
+
+
+                    <!-- Status -->
+
+                    <div class="modal-field">
+
+                        <label for="applicationStatus">
+                            Status
+                        </label>
+
+                        <select id="applicationStatus">
+
+                            <option value="Applied">
+                                Applied
+                            </option>
+
+                            <option value="Shortlisted">
+                                Shortlisted
+                            </option>
+
+                            <option value="Interview">
+                                Interview
+                            </option>
+
+                            <option value="Selected">
+                                Selected
+                            </option>
+
+                            <option value="Rejected">
+                                Rejected
+                            </option>
+
+                        </select>
+
+                    </div>
+
+
+                    <!-- Application Link -->
+
+                    <div class="modal-field">
+
+                        <label for="applicationLink">
+                            Application Link
+                        </label>
+
+                        <input
+                            type="url"
+                            id="applicationLink"
+                            placeholder="https://..."
+                        >
+
+                    </div>
+
+
+                    <!-- Notes -->
+
+                    <div class="modal-field modal-full">
+
+                        <label for="applicationNotes">
+                            Notes
+                        </label>
+
+                        <textarea
+                            id="applicationNotes"
+                            rows="4"
+                            placeholder="Add interview date, recruiter details, preparation notes, etc."
+                        ></textarea>
+
+                    </div>
+
+                </div>
+
+
+                <div
+                    id="applicationFormMessage"
+                    class="form-message"
+                    aria-live="polite"
+                ></div>
+
+
+                <div class="modal-actions">
+
+                    <button
+                        type="button"
+                        id="cancelApplicationBtn"
+                        class="secondary-btn"
+                    >
+                        Cancel
+                    </button>
+
+                    <button
+                        type="submit"
+                        class="primary-btn"
+                    >
+                        Save Application
+                    </button>
+
+                </div>
+
+            </form>
+
+        </div>
+
+    </div>
+
+
+    <!-- ================= FOOTER ================= -->
+
+    <footer class="applications-footer">
+
+        <p>
+            © 2026 careerforge — Find Opportunities. Prepare with Confidence.
+        </p>
+
+    </footer>
+
+
+    <!-- ================= JAVASCRIPT ================= -->
+
+    <script src="../js/applications.js"></script>
+
+</body>
+</html>

@@ -1,0 +1,251 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Find Jobs | CareerForge</title>
+
+    <link rel="stylesheet" href="../css/style.css">
+    <link rel="stylesheet" href="../css/jobs.css">
+</head>
+
+<body>
+
+    <!-- NAVBAR -->
+    <header class="jobs-navbar">
+
+        <a href="../dashboard.html" class="jobs-logo">
+            <span class="logo-mark">C</span>
+            <span>CareerForge</span>
+        </a>
+
+        <nav class="jobs-nav">
+            <a href="../dashboard.html">Dashboard</a>
+            <a href="jobs.html" class="active">Find Jobs</a>
+            <a href="interview.html">Interview Prep</a>
+            <a href="applications.html">Applications</a>
+            <a href="profile.html">Profile</a>
+        </nav>
+
+        <button id="jobsLogoutBtn" class="jobs-logout" type="button">
+            Logout
+        </button>
+
+    </header>
+
+
+    <!-- MAIN CONTENT -->
+    <main class="jobs-main">
+
+        <!-- PAGE HEADING -->
+        <section class="jobs-heading">
+
+            <div>
+                <span class="section-label">OPPORTUNITIES</span>
+
+                <h1>
+                    Find Your Next <span>Opportunity.</span>
+                </h1>
+
+                <p>
+                    Search real job vacancies based on your skills,
+                    preferred role, location and experience.
+                </p>
+            </div>
+
+        </section>
+
+
+        <!-- JOB SEARCH -->
+        <section class="job-search-card">
+
+            <div class="search-card-title">
+                <div>
+                    <h2>Search Jobs</h2>
+
+                    <p>
+                        Enter your skills or job role to discover relevant vacancies.
+                    </p>
+                </div>
+            </div>
+
+            <form id="jobSearchForm" class="job-search-form">
+
+                <div class="job-input-group">
+                    <label for="jobSkills">Skills / Job Role</label>
+
+                    <input
+                        type="text"
+                        id="jobSkills"
+                        placeholder="e.g. Java, Python, Data Analyst"
+                        autocomplete="off"
+                    >
+                </div>
+
+                <div class="job-input-group">
+                    <label for="jobLocation">Location</label>
+
+                    <input
+                        type="text"
+                        id="jobLocation"
+                        placeholder="e.g. Bangalore, Mumbai, Remote"
+                        autocomplete="off"
+                    >
+                </div>
+
+                <div class="job-input-group">
+                    <label for="jobType">Job Type</label>
+
+                    <select id="jobType">
+                        <option value="">Any Type</option>
+                        <option value="FULLTIME">Full Time</option>
+                        <option value="PARTTIME">Part Time</option>
+                        <option value="CONTRACTOR">Contract</option>
+                        <option value="INTERN">Internship</option>
+                    </select>
+                </div>
+
+                <button
+                    type="submit"
+                    class="search-jobs-btn"
+                    id="searchJobsBtn"
+                >
+                    Search Jobs
+                </button>
+
+            </form>
+
+        </section>
+
+
+        <!-- SEARCH STATUS -->
+        <div
+            id="jobSearchStatus"
+            class="job-search-status"
+            aria-live="polite"
+        ></div>
+
+
+        <!-- AVAILABLE JOBS -->
+        <section class="job-results-section">
+
+            <div class="job-results-header">
+
+                <div>
+                    <span class="section-label">LIVE RESULTS</span>
+                    <h2>Available Jobs</h2>
+                </div>
+
+                <div class="job-result-controls">
+
+                    <span id="jobResultCount">0 jobs found</span>
+
+                    <button
+                        type="button"
+                        id="refreshJobsBtn"
+                        class="refresh-jobs-btn"
+                    >
+                        Refresh
+                    </button>
+
+                </div>
+
+            </div>
+
+            <div id="jobsContainer" class="jobs-container">
+
+                <div class="jobs-empty-state">
+                    <div class="empty-icon">J</div>
+
+                    <h3>Search for jobs</h3>
+
+                    <p>
+                        Enter your skills or preferred job role
+                        to see relevant vacancies.
+                    </p>
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- =================================
+             SAVED JOBS SECTION
+        ================================== -->
+
+        <section class="saved-jobs-section" id="savedJobs">
+
+            <div class="saved-jobs-header">
+
+                <div>
+                    <span class="section-label">YOUR COLLECTION</span>
+
+                    <h2>Saved Jobs</h2>
+
+                    <p>
+                        View and manage the job vacancies you have saved.
+                    </p>
+                </div>
+
+                <span class="saved-jobs-count" id="savedJobsCount">
+                    0 Saved Jobs
+                </span>
+
+            </div>
+
+            <div
+                id="savedJobsContainer"
+                class="saved-jobs-container"
+            >
+
+                <!-- Saved jobs appear here automatically -->
+
+            </div>
+
+        </section>
+
+
+        <!-- JOB API INFORMATION -->
+        <section class="job-info-section">
+
+            <div class="job-info-card">
+
+                <div class="job-info-icon">i</div>
+
+                <div>
+                    <h3>About Job Listings</h3>
+
+                    <p>
+                        CareerForge is designed to retrieve job vacancies
+                        from a real job-data provider. Job availability,
+                        application deadlines and other details depend
+                        on the information supplied by the job provider.
+                    </p>
+                </div>
+
+            </div>
+
+        </section>
+
+    </main>
+
+
+    <!-- FOOTER -->
+    <footer class="jobs-footer">
+
+        <p>
+            © 2026 CareerForge. Find Opportunities. Prepare with Confidence.
+        </p>
+
+    </footer>
+
+
+    <!-- JAVASCRIPT -->
+    <script type="module" src="../js/jobs.js"></script>
+
+</body>
+</html>
